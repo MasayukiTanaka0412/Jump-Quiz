@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>ジャンプアニメ あらすじクイズ</title>
+<style>
+:root{--ink:#191e32;--rose:#f43830;--mint:#89eadc;--lemon:#ffdc39;--paper:#fffef9;--line:3px solid var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:var(--ink);font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(#ff881936 1.6px,transparent 1.9px) 0 0/12px 12px,linear-gradient(130deg,#ffd23e,#ffed85 55%,#ffc42d);isolation:isolate}
+button,input{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;touch-action:manipulation;padding:0}button:disabled{cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #6448d1;outline-offset:3px}
+svg{display:inline-block;vertical-align:middle;overflow:visible}
+[hidden]{display:none!important}
+.sky{inset:0;position:fixed;z-index:-1;pointer-events:none;overflow:hidden}
+.sky svg{width:100%;height:100%;position:absolute;bottom:0}
+header,nav,.row,.action,.soft,.brand,.facts,.facts span,.label,.pill,.timer,.ctrl{display:flex;align-items:center;justify-content:center}
+header{justify-content:space-between;padding:23px clamp(16px,4vw,65px) 12px;gap:8px}
+nav{gap:12px}
+.brand{gap:9px;font:1000 italic 21px/1 Arial,sans-serif;letter-spacing:-.6px}
+.brand svg{width:45px;height:42px}
+.soft,.action{border:var(--line);border-radius:99px;background:white;box-shadow:0 4px var(--ink);gap:.48em;font-weight:900;transition:transform .14s,box-shadow .14s}
+.soft{padding:10px 16px;border-width:2.3px;font-size:14px;box-shadow:0 3px var(--ink)}
+.icon{width:1.32em;height:1.32em;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2}
+@media(hover:hover){.action:enabled:hover,.soft:enabled:hover{transform:translateY(-2px);filter:brightness(1.04)}.option:hover{background:#daefff}}
+.action:enabled:active,.soft:enabled:active{transform:translateY(3px);box-shadow:0 1px var(--ink)}
+#home{display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:center;min-height:calc(100svh - 82px);padding:10px 0 5vh}
+.logo{width:min(94vw,635px,79svh);position:relative;filter:drop-shadow(0 5px 0 #33537024)}
+.cat{width:74%;display:block;margin:0 auto -5%;position:relative}
+h1{margin:0;font-size:inherit;position:relative;transform:rotate(-3deg);font-weight:1000;line-height:1.05;letter-spacing:-.055em}
+.ribbon{font-size:min(6.6vw,44px,5.5svh);background:var(--paper);display:inline-flex;align-items:center;justify-content:center;border:3px solid;border-radius:16px;padding:.16em .62em .18em;box-shadow:0 5px var(--ink);gap:.28em;-webkit-text-stroke:.035em}
+.ribbon svg{width:.68em;height:.68em}
+.big{display:block;margin-top:.095em;font-size:min(12.55vw,85px,10.55svh);white-space:nowrap;color:#fff;letter-spacing:-.065em;-webkit-text-stroke:.108em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .063em var(--ink)) drop-shadow(0 .055em white) drop-shadow(.04em 0 white) drop-shadow(-.04em 0 white) drop-shadow(0 -.04em white)}
+.big span{display:inline-block;color:var(--lemon);paint-order:stroke fill}
+.tagline{margin:clamp(24px,4.4vh,46px) 6px 0;font-size:clamp(15px,2vw,20px);letter-spacing:.045em}
+.facts{margin:18px 0 25px;gap:0;font-size:clamp(14px,2vw,17px);font-weight:800}
+.facts span{padding:0 1.05em;gap:.34em;line-height:1.2}
+.facts span+span{border-left:2px solid #191e3255}
+.action{background:var(--rose);font-size:19px;color:white;padding:13px 26px;border:3px solid var(--ink);box-shadow:inset 0 4px #ffffff50,0 5px var(--ink);text-shadow:0 2px #ad2220;letter-spacing:.06em;min-height:53px}
+#start{width:min(80vw,352px);padding:16px 22px;font-size:clamp(21px,3vw,26px);box-shadow:inset 0 5px #ffffff5c,inset 0 -5px #bd211e,0 6px var(--ink);position:relative}
+#start:before,#start:after{content:"";position:absolute;width:18px;height:5px;background:var(--ink);border-radius:4px;left:-39px;transform:rotate(10deg);box-shadow:4px -14px var(--ink),4px 14px var(--ink)}
+#start:after{left:auto;right:-39px;transform:rotate(170deg)}
+#start .icon{width:1em;height:1em;fill:#fff}
+#best{display:flex;align-items:center;gap:6px;margin:23px 0 0;font-size:15px}
+#best svg{fill:var(--lemon)}
+main{width:min(92%,710px);margin:clamp(16px,4vh,46px) auto;padding-bottom:28px}
+.card,dialog{background:var(--paper);border:var(--line);border-radius:28px;box-shadow:0 7px var(--ink);padding:clamp(18px,4vw,34px)}
+.row{justify-content:space-between;gap:10px}
+.num{font:1000 28px Arial;letter-spacing:-1px}
+small,.muted{font-size:14px;color:#5b5976}
+.pill{font-size:16px;border:2px solid;border-radius:28px;padding:6px 14px;gap:6px;background:var(--lemon)}
+.track{display:flex;gap:5px;margin:14px 0 26px}
+.track i{flex:1;border-radius:8px;height:9px;background:#deddea}
+.track .now{background:var(--rose)}.track .ok{background:#22b49c}.track .miss{background:#746699}
+.steps{display:flex;gap:7px;margin-bottom:19px}
+.step{flex:1;border:2px solid #d8d6e0;border-radius:14px;background:#f0eff4;color:#736f87;padding:9px 0;text-align:center;font-size:14px}
+.step b{display:block;font:900 20px Arial}
+.step.live{border-color:var(--ink);background:var(--lemon);color:var(--ink);box-shadow:0 3px var(--ink);transform:translateY(-3px)}
+.step.used{background:#deebff;color:#34476d;border-color:#91b3e5}
+.label{justify-content:flex-start;gap:6px;font-size:16px}
+.timer{gap:5px;font-variant-numeric:tabular-nums}.timer strong{font:900 24px Arial;min-width:1.2em;text-align:right}
+.bar{margin:9px 0 0;height:7px;background:#e3e0ea;border-radius:12px;overflow:hidden}
+#fill{height:100%;background:#127dce;transform-origin:left;border-radius:12px}
+.urgent{color:#cd2558}.urgent+.bar #fill{background:var(--rose)}
+#clue{display:flex;align-items:center;font-size:clamp(18px,2.6vw,23px);line-height:1.75;margin:12px 0;min-height:5.25em;line-break:strict}
+.ctrl{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.link{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:#635883;padding:8px 0}
+#skip{background:#fff;font-size:15px}
+form{border-top:2px dashed #cbc6d8;margin-top:22px;padding-top:20px}
+.entry{display:flex;gap:12px;margin-top:10px;align-items:stretch}
+.field{display:flex;flex:1;min-width:0;align-items:center;gap:7px;padding:0 12px;background:#fff;border:2px solid;border-radius:16px}
+.field:focus-within{box-shadow:0 0 0 3px #80c5ff}
+input[type=search]{min-width:0;width:100%;background:none;border:none;font-size:17px;padding:14px 0;outline:none}
+input::placeholder{font-size:15px;color:#77748c;font-weight:500}
+.action:disabled{background:#dcdbe4;color:#77748c;border-color:#9996ac;box-shadow:0 3px #9996ac;text-shadow:none}
+#options{max-height:190px;overflow:auto;margin-top:13px;border:2px solid;border-radius:15px;background:#fff;overscroll-behavior:contain}
+.option{display:block;width:100%;text-align:left;padding:12px 14px;min-height:46px}
+.option+.option{border-top:1px solid #e7e4ef}
+.option.hi{background:#fff1ab}
+#note{margin:13px 0 0;min-height:1.5em;overflow-wrap:anywhere}
+.center{text-align:center}h2{font-size:26px;margin:0 0 14px}h3{font-size:20px;line-height:1.55;margin:10px 0}
+.dialogHead{margin-bottom:16px}.dialogHead h2{margin:0}
+dialog{width:min(92vw,610px);max-height:84svh;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#29284688}
+.close{width:40px;height:40px;padding:0;flex:none}
+p{line-height:1.75}
+summary{cursor:pointer;line-height:1.6}
+details{padding:15px 0;border-top:1.8px dashed #d0cddd}
+.review{display:grid;grid-template-columns:auto 1fr;gap:12px;margin:14px 0 3px;font-weight:500;line-height:1.7;font-size:16px}
+.review b{color:#685498}.review .seen{background:#ffefa7;border-radius:4px}
+.result{font-size:23px;font-weight:900;margin-bottom:12px}
+.good{color:#067568}.bad{color:#c92f59}
+.answer{padding:15px;border:2px solid;border-radius:18px;background:#fff4ba;margin:12px 0 16px}
+.answer h3{font-size:23px;margin:3px 0}
+.full{width:100%;margin:15px 0 5px}
+#score{font:1000 60px/1.3 Arial;color:var(--rose);-webkit-text-stroke:2.5px var(--ink);text-shadow:0 3px var(--ink)}
+#score small{font-size:22px;-webkit-text-stroke:0;text-shadow:none}
+#stats{margin:4px 0 18px}
+#log summary{display:flex;align-items:center;gap:12px}
+#log summary::-webkit-details-marker{display:none}
+#log summary:after{content:"＋"}#log details[open] summary:after{content:"−"}
+#log summary span{flex:1}
+#log summary b{white-space:nowrap}
+#catalog label{display:flex;align-items:center;gap:8px;margin:10px 0}
+input[type=checkbox]{accent-color:#e83424;width:20px;height:20px;flex:none}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:10px}
+.list div{font-size:14px;padding:9px 0;border-top:1px solid #d2ccdd;display:flex;align-items:center}
+@media(max-width:600px){
+header{padding-top:16px}.brand{font-size:15px;gap:5px}.brand svg{width:32px;height:30px}nav{gap:7px}.soft{font-size:13px;padding:8px 10px;gap:4px;border-width:2px}
+#home{min-height:calc(100svh - 66px);padding-bottom:8vh}
+.logo{width:98vw}.cat{width:87%}.ribbon{font-size:7vw}.big{font-size:12.7vw}
+.facts span{padding:0 .63em}.facts{margin:19px 0 25px}#start:before,#start:after{display:none}
+.step{border-radius:10px;font-size:13px;padding:5px 0}.step b{font-size:18px}.track{margin:10px 0 18px}.steps{gap:4px;margin-bottom:13px}
+.num{font-size:24px}.pill{font-size:14px}.card{border-radius:21px;padding:16px}
+#clue{min-height:6.2em;line-height:1.55;font-size:18px}.entry{gap:8px}.entry .action{font-size:16px;padding:11px;letter-spacing:0;border-radius:15px;min-height:48px}
+.field{padding:0 8px}.field .icon{display:none}input::placeholder{font-size:14px}
+form{margin-top:15px;padding-top:15px}.link{font-size:13px}.list{grid-template-columns:1fr}
+#log summary{font-size:14px;gap:7px}.answer h3{font-size:20px}
+}
+@media(max-width:380px){.brand{font-size:0}.facts span{padding:0 .5em}.soft{padding:8px}.field{padding:0 5px}.entry .action{font-size:14px;padding:8px}}
+@media(max-height:600px) and (min-width:601px){#home{padding-bottom:32px}.logo{width:400px}.big{font-size:54px}.ribbon{font-size:29px}}
+
+.brand{font-style:italic;font-weight:1000}
+.logo{filter:drop-shadow(0 6px 0 #e8772245)}
+.ribbon{border-radius:8px;transform:skew(-6deg);font-style:italic}
+.big{transform:skew(-7deg);font-family:"Hiragino Kaku Gothic StdN","Hiragino Sans","Yu Gothic",sans-serif}
+#start{border-radius:18px;transform:skew(-4deg);font-weight:900}
+#start:active{transform:skew(-4deg) translateY(3px)}
+#catalog p{margin:8px 0 14px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 16px}
+#catalog .choices label{cursor:pointer;border:2px solid #d6d9e2;border-radius:12px;background:white;gap:6px;margin:0;padding:10px 8px;font-size:14px;line-height:1.5}
+.choices input{margin:0;width:17px;height:17px}
+#catalog .choices label:has(:checked){border-color:var(--ink);background:#ffed9b}
+#filters .soft{padding:6px 12px}
+#scope{font-size:17px;margin:0}
+#invalid{color:#ae1c17;padding:10px 0}
+#catalog .list div{align-items:flex-start;flex-direction:column;gap:4px;justify-content:center;overflow-wrap:anywhere}
+#catalog .list small{font-size:12px;font-weight:500}
+.list{max-height:38svh;overflow:auto;overscroll-behavior:contain}
+#start:disabled{color:#525365;box-shadow:0 4px var(--ink)}
+#options{max-height:clamp(120px,25vh,250px)}
+#results summary{overflow-wrap:anywhere}
+@media(max-width:530px){#catalog .choices label{font-size:13px}#catalog .choices{gap:5px}#catalog .choices label:first-child{grid-column:span 2}dialog{padding:16px}#scope{font-size:15px}.facts span{padding:0 .55em}.ribbon{font-size:6.5vw}.big{font-size:12.1vw}}
+@media(max-width:355px){.facts{font-size:12px}.facts span{padding:0 .42em}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 40 40"><path d="M17 5Q20 -1 23 5L27 13 36 14Q41 15 37 20L30 26 32 35Q32 40 27 37L20 33 12 37Q7 40 8 34L10 26 3 20Q-1 15 5 14L13 13Z" fill="#ffdc39" stroke="#191e32" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="spark" viewBox="0 0 40 50"><path d="M20 2Q22 23 38 25Q22 27 20 48Q18 27 2 25Q18 23 20 2Z" stroke-linejoin="round"/></symbol>
+<symbol id="tv" viewBox="0 0 52 48"><g fill="none" stroke="#191e32" stroke-width="3.4" stroke-linecap="round"><path d="M17 3L26 12 36 2M12 41V46M40 41V46"/><rect x="2" y="11" width="48" height="32" rx="9" fill="#ff6244"/><rect x="7" y="16" width="30" height="22" rx="6" fill="white"/><path d="M16 25V28M28 25V28M43 21V22M43 29V30"/></g></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.5.7-1.5 2.4m0 3v.1"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6V12L16 14"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3H18V8C18 19 6 19 6 8Z M6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 16V21M7 21H17"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M8 3H18Q21 3 21 6V16M7 12H13M7 16H11"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M16 16L22 22"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></symbol>
+</defs></svg>
+<div class="sky" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+<path fill="#fff5b3" d="M0 0H177L550 300 262 0H410L630 296 570 0H728L751 262 938 0H1090L867 268 1274 0H1440V40L986 285 1440 156V268L1020 358 1440 341V440L1028 432 1440 530V715L939 510 1440 834V900H1200L812 579 1030 900H838L750 636 724 900H604L640 622 381 900H223L518 551 0 900V783L428 527 0 665V510L445 446 0 425V293L426 362 0 175V91L423 277Z" opacity=".55"/>
+<path d="M0 162L324 303 0 189M0 221L146 274 0 232M1440 153L1166 281 1440 176M1440 212L1248 282 1440 224M0 660L256 557 0 687M0 744L163 646 0 723M1440 683L1134 535 1440 661M1440 598L1250 555 1440 584" fill="#ef7826" opacity=".55"/>
+<path fill="#fffdf5" d="M0 758L235 675 166 771 389 739 347 815 541 839 501 900H0ZM1440 719L1182 657 1260 750 1020 740 1111 830 926 869 980 900H1440Z"/>
+<path fill="#f43d30" d="M0 802L265 715 163 827 390 799 319 872 480 900H0ZM1440 773L1222 709 1301 805 1102 783 1190 876 1035 900H1440Z"/>
+</svg></div>
+<header>
+<div class="brand"><svg viewBox="0 0 52 48"><use href="#tv"/></svg>JUMP QUIZ</div>
+<nav id="menu"><button class="soft" id="books"><svg class="icon"><use href="#book"/></svg>出題範囲</button><button class="soft" id="rules"><svg class="icon"><use href="#help"/></svg>遊び方</button></nav>
+<button class="soft" id="leave" hidden>タイトルに戻る</button>
+</header>
+<section id="home">
+<div class="logo">
+<svg class="cat" viewBox="0 0 500 264" aria-hidden="true">
+<g stroke="#191e32" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+<path d="M211 62L173 18M285 61L320 18" stroke-width="7"/><circle cx="171" cy="16" r="11" fill="#ffde54"/><circle cx="322" cy="16" r="11" fill="#ffde54"/>
+<g transform="rotate(-4 250 155)">
+<rect x="110" y="51" width="285" height="209" rx="43" fill="#cc3125"/>
+<rect x="105" y="44" width="278" height="205" rx="42" fill="#ff6244"/>
+<path d="M119 85Q119 58 148 58H188" stroke="#ffb48c" stroke-width="8" fill="none"/>
+<rect x="125" y="69" width="205" height="156" rx="34" fill="#656398"/>
+<rect x="131" y="77" width="193" height="143" rx="28" fill="#acdcff" stroke-width="3"/>
+<path d="M143 115L165 90M147 129L177 94" stroke="#fff" stroke-width="6"/>
+<circle cx="355" cy="103" r="15" fill="#ffdd55"/><path d="M350 109L360 97"/>
+<circle cx="355" cy="144" r="15" fill="#fff3ca"/><path d="M350 138L360 150"/>
+<path d="M346 181H365M346 192H365M346 203H365" stroke-width="4"/>
+<path d="M158 187Q146 161 157 143L157 99Q157 80 173 90L206 111Q231 104 254 112L285 92Q301 81 301 101L299 143Q316 178 289 200Q271 216 229 216Q172 216 158 187Z" fill="#fffef9"/>
+<path d="M168 131V103L190 119M270 119L290 105V132" stroke="none" fill="#ff9fb2"/>
+<ellipse cx="182" cy="176" rx="14" ry="8" fill="#ffadc1" stroke="none"/>
+<ellipse cx="276" cy="176" rx="14" ry="8" fill="#ffadc1" stroke="none"/>
+<ellipse cx="199" cy="154" rx="9" ry="13" stroke="none" fill="#191e32"/>
+<circle cx="201" cy="149" r="3.7" fill="white" stroke="none"/><path d="M254 160Q261 145 270 158" fill="none" stroke-width="6"/>
+<path d="M216 168Q227 173 241 168Q241 193 229 193Q217 193 216 168Z" fill="#ff86a7" stroke-width="4"/>
+<path d="M207 162Q218 174 228 161Q239 174 249 162" fill="#fffef9" stroke-width="4"/>
+<path d="M161 124Q224 105 296 125L296 137Q227 118 161 137Z" fill="#ff4335" stroke-width="3"/>
+<path d="M226 105L210 124H224L216 141 245 115H231L240 105Z" fill="#ffdb26" stroke-width="3"/>
+</g>
+<path d="M136 213L75 99M347 213L421 119" stroke-width="15"/><path d="M136 213L75 99M347 213L421 119" stroke-width="6" stroke="#f9c275"/>
+<circle cx="75" cy="101" r="49" fill="#ff4834"/><circle cx="75" cy="97" r="47" fill="#fff"/><circle cx="75" cy="97" r="28" fill="none" stroke="#f03224" stroke-width="12"/>
+<circle cx="425" cy="114" r="46" fill="#5f8bff"/><circle cx="425" cy="110" r="44" fill="white"/>
+<path d="M410 87L440 133M448 95L402 125" stroke-width="12" stroke="#5588fb"/>
+<g fill="#fffef9"><ellipse cx="141" cy="212" rx="29" ry="24" transform="rotate(19 141 212)"/><ellipse cx="349" cy="210" rx="29" ry="24" transform="rotate(-12 349 210)"/></g>
+<path d="M129 229L132 221M141 233L144 225M347 232L345 223M360 229L357 220" stroke-width="3"/>
+<path d="M31 36L21 22M17 57L3 51M465 56L479 40M477 76L494 71" />
+<g fill="#ffdc39" stroke-width="4"><use href="#spark" x="37" y="167" width="39" height="54"/><use href="#spark" x="363" y="8" width="34" height="44"/></g>
+<use href="#star" x="413" y="178" width="63" height="63" transform="rotate(13 444 210)"/><use href="#star" x="99" y="3" width="40" height="40" transform="rotate(-14 119 23)"/>
+</g></svg>
+<h1><span class="ribbon"><svg viewBox="0 0 40 40"><use href="#star"/></svg>ジャンプアニメ<svg viewBox="0 0 40 40"><use href="#star"/></svg></span><span class="big">あらすじ<span>クイズ</span></span></h1></div>
+<p class="tagline">5つのヒントで、作品名を当てよう！</p>
+<div class="facts"><span><svg class="icon"><use href="#book"/></svg><b id="count">175作品</b></span><span><svg class="icon"><use href="#tiles"/></svg>全10問</span><span><svg class="icon"><use href="#clock"/></svg>各ヒント30秒</span></div>
+<button class="action" id="start"><svg class="icon" viewBox="0 0 24 24"><path d="M5 3L21 12 5 21Z"/></svg>ゲームスタート</button>
+<div id="best"><svg class="icon"><use href="#cup"/></svg><span id="record">最高記録　― / 50 点</span></div>
+</section>
+<main hidden id="game">
+<section class="card" id="play">
+<div class="row"><div class="num">Q<span id="qn"></span> <small>/ 10</small></div><div class="pill"><svg class="icon"><use href="#cup"/></svg><span id="total"></span></div></div>
+<div class="track" id="track"></div>
+<div id="question">
+<div class="steps" id="steps"></div>
+<div id="timing"><div class="row"><div id="stage" class="label"></div><div class="timer" role="timer"><svg class="icon"><use href="#clock"/></svg><strong id="secs"></strong>秒</div></div><div class="bar"><div id="fill"></div></div></div>
+<div aria-live="polite" id="clue"></div>
+<div class="ctrl"><button class="link" id="past">前のヒントを見る</button><button id="skip" class="soft">次のヒント</button></div>
+<div id="history" hidden></div>
+<form id="form" autocomplete="off">
+<label class="label" for="query">この作品のタイトルは？</label>
+<div class="entry"><div class="field"><svg class="icon"><use href="#search"/></svg><input id="query" type="search" placeholder="タイトルの一部を入力" role="combobox" aria-autocomplete="list" aria-controls="options" aria-expanded="false" maxlength="100"></div><button class="action" id="submit" disabled>回答する</button></div>
+<div id="options" role="listbox" hidden aria-label="候補"></div><div id="note" class="muted" role="status"></div>
+</form></div>
+<div id="feedback" hidden></div>
+</section>
+<section id="results" class="card" hidden>
+<div class="center"><h2>クイズ結果</h2><div id="score"></div><p id="stats"></p></div>
+<div id="last"></div>
+<button class="action full" id="again">もう一度遊ぶ</button>
+<h3>10問の振り返り</h3><div id="log"></div>
+</section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="row dialogHead"><h2 id="dialogTitle"></h2><button id="close" class="soft close" aria-label="閉じる"><svg class="icon"><use href="#cross"/></svg></button></div>
+<div id="catalog" hidden>
+<p class="muted">1990〜2026年にアニメ化された全175作品。続編・劇場版を除き、リメイクは同じ作品として扱います。</p>
+<div id="filters"><div class="row"><b>掲載誌・配信媒体</b><button class="link" id="weekly">週刊少年ジャンプだけ</button></div>
+<div class="choices"><label><input type="checkbox" id="fW" checked><span>週刊少年ジャンプ（83）</span></label><label><input type="checkbox" id="fP" checked><span>少年ジャンプ＋（28）</span></label><label><input type="checkbox" id="fS" checked><span>月刊少年ジャンプ・SQ.系（23）</span></label><label><input type="checkbox" id="fY" checked><span>ヤングジャンプ系（31）</span></label><label><input type="checkbox" id="fU" checked><span>ウルトラジャンプ系（10）</span></label></div>
+<b>アニメの年代</b><div class="choices"><label><input type="checkbox" id="f90" checked><span>1990〜1999年（25）</span></label><label><input type="checkbox" id="f00" checked><span>2000〜2009年（39）</span></label><label><input type="checkbox" id="f10" checked><span>2010〜2019年（53）</span></label><label><input type="checkbox" id="f20" checked><span>2020〜2026年（58）</span></label></div>
+<div class="row"><h3 id="scope"></h3><button class="soft" id="reset">全作品に戻す</button></div>
+<div class="row" id="invalid" role="alert" hidden>10作品以上になるように範囲を広げてください。</div>
+<button class="action full" id="apply">この範囲で決定</button></div>
+<p class="muted">年代はテレビ・配信シリーズの開始年を優先し、単独のOVAも含めています。移籍・複数掲載の作品は一つの媒体にまとめました。</p>
+<div class="list" id="titles"></div></div>
+<div id="guide" hidden>
+<h3>ヒントは5段階、各30秒</h3><p>収録作品から重複なしでランダムに10問。時間が来ると、より詳しいヒントに切り替わります。「次のヒント」を押して先へ進むこともできます。</p>
+<div class="steps" id="example"></div>
+<p>早く当てるほど高得点！ 得点は「回答する」を押した時点で決まります。前のヒントを読み返しても配点は戻りません。</p>
+<h3>回答できるのは各問1回</h3><p>タイトルの一部や読みを入力し、候補を選んで「回答する」を押します。候補は上下キーとEnterでも選べます。選び直しは確定前なら何度でもできます。</p>
+<p>誤答は−1点。#5の時間切れやパスは0点です。満点は50点。答え合わせでは全ヒントを読めます。</p>
+</div>
+<div id="confirm" hidden><p>このゲームの途中経過は失われます。タイトル画面に戻りますか？</p><p class="muted">確認中もタイマーは進みます。</p><button id="stop" class="action full">ゲームを終了する</button><button id="resume" class="soft full">続ける</button></div>
+</dialog>
+<script>
+'use strict';
+const bank=[["まじかる☆タルるートくん","まじかるたるるーとくん タルるート","気弱な子に頼もしい助っ人ができた。","けんかにも勉強にも弱い小学生が、憧れの子に近づこうと奮闘する。","父の書斎で本を開いたら、別の世界の子どもを呼び出してしまった。","たこ焼き好きの小さな魔法使いが、不思議な道具でいじめられっ子を助ける。","江戸城本丸はタルるートと出会い、河合伊代菜に思いを寄せながら宿敵・原子力と張り合う。","W",1990],
+["ドラゴンクエスト ダイの大冒険","どらごんくえすとだいのだいぼうけん ドラクエ dragonquest","憧れの存在になるため、少年は故郷を飛び出す。","人間の友達がいない島で育った少年の夢は、世界を救う英雄になること。","優しかった魔物たちが突然凶暴化。島を訪れた勇者の家庭教師から剣を学ぶ。","額に竜の紋章が浮かぶ少年が、師から授かった必殺剣で魔王軍に挑む。","デルムリン島のダイはアバンの弟子となり、魔法使いポップと大魔王バーンの打倒を目指す。","W",1991],
+["幽☆遊☆白書","ゆうゆうはくしょ 幽白 幽遊白書","似合わない善行のせいで、少年の運命が一変する。","札付きの不良が子どもを助けて事故死。あの世でもまさかの事態に困っていた。","生き返る試練を受けた少年が、人間界で起きる怪事件を担当することになる。","霊界探偵の武器は指先から撃つ霊気の弾。かつての敵と組んで妖怪の武術大会にも挑む。","浦飯幽助はコエンマの指令で動き、桑原、蔵馬、飛影と暗黒武術会を戦い抜く。","W",1992],
+["ジョジョの奇妙な冒険","じょじょのきみょうなぼうけん jojo ジョジョ","ある出会いが何代にもわたる因縁を生む。","裕福な家の跡取りと、父が恩人の息子として引き取った少年が対立する。","舞台は英国。養子は財産を狙い、屋敷に飾られた古い仮面の秘密に気づく。","血に反応する石仮面が吸血鬼を生み、太陽の力を宿す呼吸法が対抗手段となる。","ジョナサン・ジョースターはツェペリから波紋を学び、人間をやめたディオに立ち向かう。","W",2012],
+["ジャングルの王者ターちゃん♡","じゃんぐるのおうじゃたーちゃん ターちゃん","仲間たちの平和な暮らしを守るため、力自慢の男が立つ。","自然の中で育った主人公には、人間以外の友達が大勢いる。","アフリカで動物たちと暮らす男が、密猟者を相手に驚異の身体能力を発揮する。","チンパンジーに育てられた格闘の達人も、元モデルのたくましい妻には頭が上がらない。","ターちゃんは妻のヂェーンや弟子のペドロと共に、サバンナの動物を守り、世界の強豪と戦う。","W",1993],
+["SLAM DUNK","すらむだんく スラダン","好きな人の気を引きたくて始めたことが、いつしか本気の目標になる。","失恋続きの赤髪の不良が、新しい学校で運動部に入る。","想い人が憧れているのは同じ部の天才ルーキー。素人の彼は地道な基本練習から始める。","主将の妹に誘われた高校生が、持ち前の跳躍力でリバウンドに目覚め、全国大会を目指す。","湘北高校バスケ部の桜木花道が、流川楓をライバル視しながら赤木、宮城、三井と全国制覇に挑む。","W",1993],
+["とっても！ラッキーマン","とってもらっきーまん luckyman","何をしてもうまくいかない少年が、一転して最強の存在になる。","事故に巻き込まれた中学生が、地球の平和を守る役を引き受ける。","敵が勝手に転んだり、偶然の連鎖で宇宙人が自滅したり。本人の実力は頼りない。","日本一ついていない少年が、らっきょうを食べると宇宙一の幸運を持つヒーローに変身。","追手内洋一がラッキーマンと一体化。努力マンやスーパースターマンらと宇宙の敵を迎え撃つ。","W",1994],
+["D・N・A² ～何処かで失くしたあいつのアイツ～","でぃーえぬえーつーどこかでなくしたあいつのあいつ DNA2","ある少年の将来を変えるために、少女がやって来た。","未来の社会問題を解決する鍵が、恋愛の苦手な高校生だという。","将来、彼が大勢の子孫を残すと知った未来人が、原因を元から断とうとする。","遺伝子を書き換える弾を撃ち間違えたせいで、女性が苦手な少年が突然モテ始める。","DNAオペレーターの葵かりんが桃生純太を、阻止するはずのメガプレイボーイに変えてしまう。","W",1994],
+["NINKU -忍空-","にんくう にんく NINKU","離ればなれになった母を探し、少年が旅をする。","戦争が終わった世界で、かつて同じ部隊にいた仲間たちと再会する。","相棒はペンギン。幼く見える少年は、軍が恐れる特殊部隊の元隊長だった。","忍術と空手を組み合わせた武術の使い手が、風を操って軍政府に抵抗する。","子忍の風助はヒロユキと母を捜し、藍朓や橙次ら元忍空組の仲間と再び力を合わせる。","W",1995],
+["るろうに剣心 -明治剣客浪漫譚-","るろうにけんしんめいじけんかくろまんたん るろ剣 るろけん","過去を背負った旅人が、ある出会いから一つの町にとどまる。","気のいい流れ者が、自分の昔の呼び名をかたる悪党に悩む道場主を助ける。","時代が変わり、かつて多くの人を斬った剣士は、もう誰も殺さないと誓っていた。","明治の東京。頬に十字傷を持つ剣客は、刃と峰が逆になった刀で人を守る。","元人斬り抜刀斎の緋村剣心が神谷薫の道場に身を寄せ、逆刃刀で飛天御剣流を振るう。","W",1996],
+["みどりのマキバオー","みどりのまきばおー","見た目で侮られていた小さな子が、才能を開花させる。","母と再び一緒に暮らすため、強敵が待つ競争の世界に飛び込む。","名門の血を引いているのに、あまりの小ささに牧場の人たちも将来を危ぶんだ。","大きな鼻の穴が目立つ白い競走馬。ネズミを背に乗せ、黒い好敵手を追いかける。","たれ蔵ことミドリマキバオーはチュウ兵衛と特訓し、母ミドリコを取り戻すためカスケードに挑む。","W",1996],
+["地獄先生ぬ～べ～","じごくせんせいぬーべー ぬーべー ぬべ ぬーべ","普段は頼りなく見える大人が、子どもの危機に本領を発揮する。","不思議な事件が絶えない町。子どもたちの話を信じてくれる先生がいる。","小学校の担任は幽霊が見える。どんなに危険な妖怪が相手でも教え子を守る。","いつも黒い手袋で覆った左手には鬼の力が封じられ、悪霊を直接つかむことができる。","童守小学校5年3組の鵺野鳴介は、広や郷子たちを救うため「鬼の手」の封印を解く。","W",1996],
+["こちら葛飾区亀有公園前派出所","こちらかつしかくかめありこうえんまえはしゅつじょ こち亀 こちかめ","商売の才は抜群なのに、欲を出しすぎていつも大損する男がいる。","東京の下町で働く彼は遊びの天才。大金を手にするたび上司に大目玉を食らう。","同僚には大財閥の御曹司やお嬢様。本人はギャンブルと模型が大好きな公務員だ。","公園前の交番で、左右の眉がつながった警察官が本業そっちのけで金もうけを企てる。","亀有で両津勘吉が中川や麗子を巻き込んで騒ぎを起こし、大原部長の雷が落ちる。","W",1996],
+["HARELUYA II BØY","はれるやつーぼーい BOY ボーイ hareluya2","破天荒な少年と夢に向かって努力する同級生が意気投合する。","一人は画家になるためにお金をため、もう一人はとてつもない野望を公言する。","教会で暮らす牧師の息子は、誰にも止められない高校きっての暴れん坊だ。","夢は世界征服。背中から金属バットやフライパンを取り出す不良が仲間を救う。","楽園高校の日々野晴矢が、画家志望の岡本清志朗やロック好きの一条誠らと強敵に立ち向かう。","W",1997],
+["セクシーコマンドー外伝 すごいよ!!マサルさん","せくしーこまんどーがいでんすごいよまさるさん","友達を作りたい転校生が、とんでもない相手と親しくなる。","最初にできた友人のせいで、謎だらけの部活動に参加する羽目に。","格闘技の達人が持ち込んだ新しい技は、相手を困惑させて隙を作るのが基本。","肩に金色の輪をつけた少年が、ヒゲと奇怪な動きを愛する格闘集団を学校に作る。","わかめ高校の花中島マサルが、フーミンこと藤山起目粒らに謎の格闘技セクシーコマンドーを広める。","W",1998],
+["遊☆戯☆王","ゆうぎおう 遊戯王 yugioh","内気な少年が、長年の難題を解いた日から変わり始める。","遊びの得意な少年が願ったのは、困ったときに助け合える本当の友達だった。","祖父の店にあった古代の宝物を完成させると、少年の中に別の人格が現れた。","金色の逆ピラミッドを首から下げた少年が、悪人に闇のゲームを挑み、敗者に罰を与える。","武藤遊戯が千年パズルを解き、もう一人の遊戯が目覚める。城之内と友情を結び、海馬との勝負に臨む。","W",1998],
+["花さか天使テンテンくん","はなさかてんしてんてんくん 花咲天使","苦手なことばかりの少年に、思いもよらない原因が見つかった。","本来なら誰もが生まれた時に受け取るものを、一人だけもらい損ねたらしい。","天上で大失敗をした張本人が、少年にどんな才能があるのか探しに来る。","才能の種の代わりに渡されたのは梅干しの種。小さな天使といろいろな種を試す。","桜ヒデユキは天使テンテンと、本来授かるはずだった「サイダネ」を探して大騒動を起こす。","W",1998],
+["仙界伝 封神演義","せんかいでんほうしんえんぎ 覇穹封神演義","国を救う大仕事を、昼寝好きの変わり者が任される。","賢君だった王が、美しい妃を迎えてから人が変わったように民を苦しめ始めた。","古代中国の王朝を裏から操る仙女。若い道士が不思議な武器と霊獣を授かり地上へ降りる。","殷の紂王を操る妲己をはじめ、名簿に載った仙人たちの魂を封じる計画が始まる。","太公望が元始天尊から封神計画を託され、四不象に乗り、打神鞭と知略で妲己に挑む。","W",1999],
+["人形草紙あやつり左近","からくりぞうしあやつりさこん にんぎょうぞうし","対照的な性格の二人が、旅先で事件の真実を探る。","一人は気弱で物静か。もう一人は威勢よく、遠慮のない物言いで関係者に迫る。","名門芸能一家の青年は相棒を手にすると別人のように鋭い観察力を見せる。","文楽の家に生まれた青年が、少年の姿をした人形を操り、腹話術と推理で難事件を解く。","人形遣いの橘左近と相棒の童人形・右近が、被害者の声まで再現して殺人事件の謎を解き明かす。","W",1999],
+["ONE PIECE","わんぴーす ワンピ onepiece","幼い日に憧れた人との約束を胸に、少年が仲間を集める。","仲間にもそれぞれ大きな夢がある。行く先々で出会った人々を助けながら世界を巡る。","泳げないのに海へ出た船長。最初の仲間は捕らえられていた剣士だった。","不思議な実で体がゴムのように伸びる少年が、麦わら帽子をかぶって伝説の大秘宝を探す。","海賊王を目指すモンキー・D・ルフィが、ゾロ、ナミ、ウソップ、サンジらと偉大なる航路に挑む。","W",1999],
+["HUNTER×HUNTER","はんたーはんたー ハンターハンター H×H ハンハン","父が家族と離れてまで選んだ生き方を、自分でも確かめたい。","島で育った少年が、行方のわからない父と同じ資格を取りに出かける。","試験会場への行き方からすでに試されている。船で出会った二人にも受験する切実な理由がある。","釣り竿を持つ少年が過酷なハンター試験で、暗殺一家に生まれた銀髪の少年と親友になる。","父ジンを追うゴンがくじら島を出発。キルア、クラピカ、レオリオと出会い、プロハンターを目指す。","W",1999],
+["シャーマンキング","しゃーまんきんぐ shaman king マンキン","のんびり暮らしたい少年が、世界の頂点を目指す。","墓地で星を眺めていた転校生の周りには、普通の人には見えない友達がいた。","死者の魂を自分に宿し、その人が生前に磨いた技を借りて戦う。","侍の霊と組んだ霊能力者が、五百年に一度の王を決める大会に参加する。","麻倉葉は持霊の阿弥陀丸とシャーマンファイトに挑み、許嫁のアンナから猛特訓を受ける。","W",2001],
+["ヒカルの碁","ひかるのご ヒカ碁","古い道具との出会いが、少年の一生を左右する。","祖父の家で見つけたものに宿っていた名人が、少年にしか見えない相棒になる。","千年前の天才の指示通りに手を動かすだけだった子が、自分の力で勝ちたいと望むようになる。","碁会所で同い年の天才に勝った小学生が、やがて囲碁のプロを目指す。","進藤ヒカルに取りついたのは平安の棋士・藤原佐為。塔矢アキラとの出会いが二人の運命を変える。","W",2001],
+["テニスの王子様","てにすのおうじさま テニプリ","海外帰りの少年が、名門校の実力者たちを驚かせる。","一年生ながら先輩に臆さず、校内の選抜戦でレギュラーを狙う。","父はかつて世界を沸かせた選手。息子は左右どちらの手でもラケットを操れる。","米国のジュニア大会で連勝した左利きの中学生が、ツイストサーブを武器に全国へ。","青春学園の越前リョーマが手塚国光や不二周助らと、テニスの全国制覇を目指す。","W",2001],
+["ホイッスル！","ほいっする whistle","大好きなことに本気で打ち込むため、少年は環境を変えた。","強豪校では控えにすらなれなかったのに、転校先では即戦力と誤解されてしまう。","小柄で技術も未熟な少年が、毎日の自主練習でサッカー部の仲間に認められていく。","名門の三軍にいた少年が、かつての学校との試合で今度こそピッチに立とうとする。","武蔵森学園から桜上水中に移った風祭将が、水野竜也やシゲとゴールを目指す。","W",2002],
+["NARUTO -ナルト-","なると","周りから避けられてきた少年が、みんなに認められることを夢見る。","いたずら者の落ちこぼれには、里の大人たちだけが知る出生の秘密があった。","卒業試験に苦戦した少年が、クールな優等生や好きな女の子と三人一組で任務に出る。","体内に九尾の狐を封じられた忍者が、影分身を武器に里の長を目指す。","木ノ葉隠れの里で火影を志すうずまきナルトが、サスケ、サクラと共にカカシ率いる第七班で成長する。","W",2002],
+["ボボボーボ・ボーボボ","ぼぼぼーぼぼーぼぼ ボーボボ","人々から大切なものを奪う帝国に、一人の男が立ち向かう。","戦いの最中でも敵味方が突然ふざけ始め、同行する少女のツッコミが追いつかない。","帝国が国民から奪うのは髪の毛。立ち向かうのは金髪のアフロにサングラスの大男。","毛狩り隊を相手に鼻毛を自在に操り、ところてんや太陽のような仲間と大暴れする。","鼻毛真拳のボーボボがビュティ、首領パッチ、ところ天の助たちとマルハーゲ帝国に挑む。","W",2003],
+["リングにかけろ1","りんぐにかけろわん リングにかけろ リンかけ","亡き父の夢を、姉と弟が力を合わせて追いかける。","気の弱かった弟が、姉の厳しい指導で才能を開花させる。","父の形見はグローブ。上京した少年は裕福な家に育った天才ボクサーと出会う。","姉をトレーナーにして鍛えたパンチを武器に、全国の中学生ボクサーと拳を交える。","高嶺竜児が姉の菊と世界を目指す。宿敵の剣崎順や香取石松たちと日本の少年ボクシングを背負う。","W",2004],
+["BLEACH","ぶりーち","家族を守るため、少年は見知らぬ相手から力を借りる。","昔から幽霊が見える高校生の部屋に、黒い着物を着た少女が突然現れた。","魂を食べる化け物に襲われ、傷を負った少女に代わって死者を導く仕事を引き受ける。","巨大な斬魄刀を振るう死神代行が、自分に力を譲った罪で連れ戻された恩人を救いに行く。","黒崎一護は朽木ルキアから死神の力を得る。虚との戦いを経て、仲間と尸魂界へ乗り込む。","W",2004],
+["いちご100%","いちごひゃくぱーせんと いちご100ぱーせんと","忘れられない一瞬をもう一度見たい少年が、人違いから恋に落ちる。","映像作家を夢見る中学生が屋上で出会った少女を探す。","手掛かりは落とし物のノートと、ちらりと見えた果物の柄だった。","屋上の美少女だと信じた学校の人気者に、鉄棒で懸垂をしながら告白する。","真中淳平がいちご柄の少女を捜すうち、小説を書く東城綾と人気者の西野つかさの間で揺れる。","W",2005],
+["アイシールド21","あいしーるどにじゅういち アイシールド21 eyeshield21","嫌な役回りで身についた特技が、高校で武器に変わる。","頼まれ事から逃げられない少年の速さに、恐ろしい先輩が目をつけた。","主務になるはずが、他の運動部に取られないよう正体を隠して試合に出ることに。","ヘルメットの目元を隠した謎のランニングバックが、アメフトの全国決勝を目指す。","小早川瀬那は蛭魔に見いだされ、泥門デビルバッツの背番号21としてクリスマスボウルを目指す。","W",2005],
+["BLACK CAT","ぶらっくきゃっと ブラキャ","組織の命令に従っていた男が、ある女性との出会いで自由に憧れる。","闇の世界で恐れられた主人公が、かつて追う側だった仲間と対立する。","組織を抜けた元暗殺者が、今度は賞金首を生け捕りにする掃除屋として生きる。","胸に十三の刻印を持つ銃使いが、因縁の元相棒と対決する。","秘密結社クロノスの黒猫と呼ばれたトレインは、スヴェンやイヴと旅をしながらクリードを追う。","W",2005],
+["銀魂","ぎんたま ぎんだま gintama","仕事を選んでいられない三人が、町の厄介事を引き受ける。","家賃を滞納しがちな甘党の男のもとに、眼鏡の少年と怪力少女が居つく。","空には宇宙船、地上にはちょんまげ。異星人が来たせいで侍の時代が終わってしまった。","刀を差せない江戸で木刀を持ち歩く銀髪の元攘夷志士が、便利屋を営む。","かぶき町の万事屋を営む坂田銀時が、志村新八、神楽、巨大犬の定春と騒動に首を突っ込む。","W",2006],
+["武装錬金","ぶそうれんきん","誰かを守ろうとして命を落とした少年に、二度目の人生が与えられる。","助けたつもりの少女は自分よりずっと強く、逆に少年の命を救ってくれた。","胸に埋め込まれた金属が心臓の代わりを果たし、持ち主に合った武器にも変わる。","錬金術で作られた核鉄から大きな槍を生み出し、人を食らうホムンクルスと戦う。","武藤カズキは津村斗貴子と共に、サンライトハートを手に蝶野攻爵の計画を追う。","W",2006],
+["DEATH NOTE","ですのーと デスノ","ある拾い物をきっかけに、優等生が自分の理想を実現し始める。","犯罪のない世界を目指す若者と、正体不明の名探偵が互いの素性を探り合う。","離れた場所で犯罪者が次々に突然死。犯人を追う捜査本部は容疑者のすぐ近くにあった。","死神が落とした黒いノートには、顔を思い浮かべて本名を書かれた人間が死ぬというルールがある。","夜神月はリュークのノートでキラとして犯罪者を裁き、世界的探偵Lと頭脳戦を繰り広げる。","W",2006],
+["家庭教師ヒットマンREBORN!","かてきょーひっとまんりぼーん かていきょうしひっとまんりぼーん リボーン 復活","何をやってもダメな少年に、風変わりな先生がつく。","勉強や運動を教わるつもりが、ある巨大組織の後継者に育てられることに。","イタリアから来た黒いスーツの家庭教師は、赤ん坊の姿をした一流の殺し屋だ。","特殊な弾で撃たれた少年は、額に炎をともして死ぬ気で後悔を晴らす。","沢田綱吉ことツナがリボーンの指導を受け、獄寺や山本らとボンゴレファミリー十代目への道を歩む。","W",2006],
+["D.Gray-man","でぃーぐれいまん ディーグレイマン Dグレ","大切な人を失った悲しみにつけ込む敵を追い、少年が旅をする。","死者にもう一度会いたいという願いが、かえってその魂を苦しめてしまう。","呪われた左目で、機械の体に閉じ込められた魂を見ることができる少年。","異形の左腕にイノセンスを宿すエクソシストが、黒の教団で仲間と出会う。","アレン・ウォーカーは神田やリナリーと共に、千年伯爵が造り出す兵器AKUMAから魂を解放する。","W",2006],
+["魔人探偵脳噛ネウロ","まじんたんていのうがみねうろ ネウロ","飽くなき食欲を満たすため、異界の住人が人間に近づく。","父を亡くした女子高生は、事件の真相を突き止めた奇妙な男の仕事を手伝うことに。","世間では少女が名探偵。しかし本当に事件を解くのは、助手を演じる人間離れした男だ。","魔界の謎を食べ尽くした魔人が、女子高生を隠れみのに人間の犯罪が生む謎を食べる。","桂木弥子を探偵役に仕立てた脳噛ネウロが、魔界777ツ能力を駆使して究極の謎を追う。","W",2007],
+["To LOVEる -とらぶる-","とらぶる トラブル toloveる tolove","奥手な少年が、思いを寄せる相手とは別の子と急接近する。","告白さえできずにいる少年の家に、結婚相手を探されている少女が転がり込む。","入浴中に現れたのは、縁談から逃げてきた発明好きの宇宙人だった。","片思いの相手への告白が宇宙の王女に届き、いつの間にか婚約者として命を狙われる。","西連寺春菜が好きな結城リトの前に、デビルーク星の王女ララが現れ、地球規模の恋の騒動が始まる。","W",2008],
+["初恋限定。","はつこいりみてっど はつこいげんてい 初恋リミテッド","誰かを好きな人にも、別の誰かが思いを寄せている。","中学生と高校生の恋が、友人やきょうだいを通じて複雑につながっていく。","告白されることに憧れていた少女に、いかにも怖そうな男子から手紙が届く。","告白してきた強面の高校生に困っていた女子中学生が、よりによってその弟に恋をする。","有原あゆみは財津操から告白され、弟の衛にひと目ぼれ。慧や小宵たちの恋も交差する群像劇。","W",2009],
+["ぬらりひょんの孫","ぬらりひょんのまご ぬら孫","家業を継ぐ気のない少年に、もう一つの顔があった。","普通の人間として友達と過ごしたいのに、家は人外の者でいっぱいだ。","祖父は妖怪たちの大親分。孫は夜になると顔つきも口調も変わってしまう。","妖怪の血を四分の一引く中学生が、夜の姿で百鬼夜行を率いて仲間を守る。","奴良リクオは祖父ぬらりひょんの跡を継ぎ、奴良組三代目総大将となる覚悟を固める。","W",2010],
+["バクマン。","ばくまん bakuman","二人の少年が得意分野を持ち寄り、若くしてプロの世界を目指す。","同級生が見たノートの似顔絵から、絵と物語の担当に分かれたコンビが誕生。","声優を志す好きな子と、互いの夢がかなったら結婚しようと約束する。","週刊少年誌で連載を勝ち取るため、編集者と原稿を練り直し、読者アンケートで争う。","真城最高と高木秋人は漫画家・亜城木夢叶として作品のアニメ化を目指す。ヒロイン役は亜豆美保の約束だ。","W",2010],
+["レベルE","れべるいー レベルイー levele","楽しみにしていた一人暮らし。部屋にはすでに知らない男がいた。","山形へ引っ越した高校球児を、記憶を失ったという美青年が待っていた。","男の正体は宇宙人。地球には人知れず大勢の異星人が暮らしていた。","頭脳は宇宙有数、趣味は他人を困らせること。王子の悪ふざけに護衛も振り回される。","筒井雪隆の部屋に居着いたドグラ星のバカ王子が、クラフト隊長や地球人を壮大な仕掛けにはめる。","W",2011],
+["べるぜバブ","べるぜばぶ","けんか好きの少年が、思いがけず子育てをすることになった。","川で拾った赤ん坊は、強くて凶暴な人間にだけなつくらしい。","赤ん坊が泣くたびに電撃が走る。離れたくても離れられない不良高校生。","人類を滅ぼすために来た大魔王の息子を、自分より強い不良に預けようとする。","石矢魔高校の男鹿辰巳が、侍女悪魔ヒルダと一緒に魔王の赤ん坊ベル坊を育てる。","W",2011],
+["SKET DANCE","すけっとだんす スケダン","三人組が、人の困り事なら何でも引き受ける。","活動拠点は高校の部室。落とし物探しから人間関係の悩みまで依頼は幅広い。","ゴーグルで集中するリーダー、元不良の女子、機械の声で話す男子がそろう。","ホッケースティックと音声合成ソフトが活躍する、開盟学園の学園生活支援部。","ボッスン、ヒメコ、スイッチの通称スケット団が、生徒や先生の無理難題に挑む。","W",2011],
+["トリコ","とりこ toriko","未体験の感動を求めて、危険な土地にもためらわずに入る男がいる。","実力派の料理人と組んだ大男は、一生をかけて最高の献立を完成させたい。","食材そのものが強大な怪物。人々が欲しがる珍味を捕獲するのが彼の職業だ。","美食が世界を動かす時代。両手をナイフとフォークに見立てた技で巨大な獲物を仕留める。","美食屋四天王のトリコが料理人の小松と旅をし、人生のフルコースにふさわしい食材を探す。","W",2011],
+["めだかボックス","めだかぼっくす","何でもできる少女が、みんなの願いをかなえようと宣言する。","圧倒的支持で選挙に勝った新入生が、幼なじみを巻き込んで公約を実行する。","生徒会長が校内に設置したのは、どんな悩みでも匿名で相談できる箱。","投書に応えて問題を解決していくうち、学園が異常な才能の持ち主を集める計画に行き着く。","箱庭学園の黒神めだかが人吉善吉らと目安箱を運営し、十三組の秘密に迫る。","W",2012],
+["黒子のバスケ","くろこのばすけ 黒バス","対照的な二人が、かつての仲間たちを超えようとする。","目立たない少年と海外帰りの大物新人が高校の同じ運動部に入る。","中学最強チームにいた少年の特技は、気配を消して味方にパスを回すこと。","天才五人を支えた幻の六人目が、新しい相棒を光と呼び、その影としてコートに立つ。","誠凛高校の黒子テツヤと火神大我が、別々の高校に進んだ「キセキの世代」とバスケで対決する。","W",2012],
+["ニセコイ","にせこい","出会いは最悪。それなのに二人は仲良しを演じなければならない。","家同士の争いを収めるため、高校生の男女が恋人のふりを始める。","少年には幼い頃に結婚を約束した相手がいる。手元に残るのは鍵のかかったペンダント。","ヤクザの跡取りとギャングの娘が偽装交際。一方、片思いの相手が約束の鍵を持っていた。","一条楽は小野寺小咲を想いながら、桐崎千棘と恋人を演じ、幼い日の約束の少女を探す。","W",2014],
+["ハイキュー!!","はいきゅー haikyu","初めての大舞台で負かされた相手と、まさか同じ側に立つことになる。","テレビで見た小柄な選手に憧れた少年が、かつての強豪校へ進む。","抜群の跳躍力を持つ初心者と、精密なトスを上げる天才。二人は反発しながらも息を合わせる。","小さな巨人を夢見る少年が、目を閉じて跳んでも打てる驚異の速攻でバレーの強敵を翻弄する。","烏野高校排球部の日向翔陽と影山飛雄が、変人速攻を武器に春高の舞台を目指す。","W",2014],
+["ワールドトリガー","わーるどとりがー ワートリ worldtrigger","町を守る少年が、守られる必要のない転校生と出会う。","異世界につながる門が開く町で、防衛組織の見習いが正体を隠して暮らしている。","白髪の転校生は、町を襲う敵と同じ門の向こうから来た少年だった。","戦闘用の体に換装する隊員たちが、異世界への遠征資格を得るため部隊別のランク戦を戦う。","ボーダーの三雲修は近界民の空閑遊真、雨取千佳と玉狛第2を結成し、近界への遠征を目指す。","W",2014],
+["暗殺教室","あんさつきょうしつ 暗殺","見放されていた生徒たちに、誰よりも熱心な先生がついた。","政府があるクラスだけに特別な任務を託した。期限は卒業までの一年間。","月の大半を破壊した生物が担任に就任。生徒は授業中にも武器を構える。","マッハ20で動く黄色い触手の先生を倒せば賞金100億円。標的自身が暗殺の腕を磨いてくれる。","椚ヶ丘中学校3年E組の潮田渚や赤羽業たちは、地球を救うため殺せんせーの命を狙う。","W",2015],
+["食戟のソーマ","しょくげきのそーま 食戟","父を超えたい少年が、家を離れて厳しい競争の中に放り込まれる。","家業を継ぐつもりが突然の休業。父に勧められた学校は卒業するだけでも難しい名門だった。","町の定食屋で磨いた発想と腕で、高級食材を使いこなす同級生を驚かせる。","退学すら懸かる公式の料理対決で、審査員に一皿を出して勝敗を決める。","遠月学園に編入した幸平創真が、神の舌を持つ薙切えりなや十傑に食戟で挑む。","W",2015],
+["僕のヒーローアカデミア","ぼくのひーろーあかでみあ ヒロアカ mha","諦めきれなかった夢に、憧れの人が道を開いてくれた。","大半の人が特別な能力を持つ社会で、何も持たない少年が危険を顧みず人を助けようとする。","最高のヒーローに資質を認められ、代々受け継がれてきた力を託される。","拳を振るだけで自分も骨折するほどの力を制御すべく、ヒーローを育てる高校で訓練する。","無個性だった緑谷出久がオールマイトからワン・フォー・オールを継承し、雄英高校で仲間と成長する。","W",2016],
+["斉木楠雄のΨ難","さいきくすおのさいなん 斉木楠雄の災難 斉Ψ","何でもできる少年の望みは、誰の注意も引かずに暮らすこと。","周囲の心の声が勝手に聞こえるので、驚きも楽しみも先回りして消えてしまう。","人を避けたい高校生になぜか変わり者が集まり、特に考えを読めない男子に懐かれる。","ピンクの髪に制御装置、緑の眼鏡で石化を防ぐ超能力者。好物はコーヒーゼリーだ。","斉木楠雄は超能力を隠して平穏に暮らしたいのに、燃堂力や海藤瞬、照橋心美が放っておかない。","W",2016],
+["磯部磯兵衛物語 ～浮世はつらいよ～","いそべいそべえものがたりうきよはつらいよ 磯兵衛","立派になりたい気持ちはあるが、今日も楽なほうへ流される。","学校での評判よりも、昼寝や気になる女の子のほうが大事な若者。","江戸の町で母と暮らし、武士を目指す学校に通いながら修業をさぼる。","浮世絵のような姿のぐうたら侍候補が、団子屋の看板娘に片思いする。","磯部磯兵衛が親友の中島と遊んでは母上に振り回される、短い江戸の脱力喜劇。","W",2016],
+["ブラッククローバー","ぶらっくくろーばー ブラクロ blackclover","一緒に育った二人の少年が、同じ頂点を目指すと誓った。","一人は類いまれな才能に恵まれ、もう一人には誰もが使える力さえなかった。","十五歳で魔導書を授かる日。天才には伝説の四つ葉の本が現れ、努力家には何も来ない。","魔力を持たない少年が五つ葉の魔導書から取り出したのは、魔法そのものを打ち消す大剣だった。","黒の暴牛に入ったアスタは、金色の夜明け団のユノと競い合いながら魔法帝を目指す。","W",2017],
+["ゆらぎ荘の幽奈さん","ゆらぎそうのゆうなさん ゆらぎ荘","家賃の安さに引かれて選んだ部屋には、先客がいた。","訳あり物件でも自分の特技で解決できると思ったが、先客は悪い相手ではなかった。","住まいは温泉付きの元旅館。部屋に現れたのは、未練の正体もわからない少女の幽霊だった。","悪霊を拳で倒す霊能力者が、同居する地縛霊を幸せに成仏させようと決意する。","冬空コガラシがゆらぎ荘で湯ノ花幽奈と出会い、個性豊かな住人たちとの共同生活を始める。","W",2018],
+["ムヒョとロージーの魔法律相談事務所","むひょとろーじーのまほうりつそうだんじむしょ ムヒョロジ","小さな事務所に、普通の方法では解決できない相談が持ち込まれる。","小柄な天才と人情派の助手が、死者と生者の間に起きたもめ事を扱う。","人間に危害を加える霊にも、犯した罪に応じて適用される法律がある。","魔法律書を開いて刑を宣告すると、異界から呼び出した使者が霊を裁く。","執行人の六氷透と助手の草野次郎、通称ムヒョとロージーが、悪霊の事件や禁魔法律家に立ち向かう。","W",2018],
+["火ノ丸相撲","ひのまるずもう ひのまるすもう","小さな体に途方もない夢を抱く新入生が、弱小チームを変える。","かつて天才と呼ばれた少年が、体格差を克服する鍛錬を経て高校の競技に戻ってきた。","大きく重いほど有利な競技。荒れた練習場を取り戻し、一人しかいなかった部に仲間を増やす。","小兵ながら真っ向勝負を貫く力士が、名刀にたとえられる全国の強豪と土俵でぶつかる。","鬼丸国綱の異名を持つ潮火ノ丸が、大太刀高校相撲部の仲間と日本一、その先の横綱を目指す。","W",2018],
+["約束のネバーランド","やくそくのねばーらんど 約ネバ","幸せに暮らしていた子どもたちが、家の恐ろしい秘密を知る。","きょうだい同然の仲間と優しい母親代わりの女性。外の世界にだけは近づけない。","里親に引き取られる女の子に忘れ物を届けようと、孤児院の門へ向かった二人が真実を目撃する。","自分たちは鬼に食べられるために育てられている。監視役のママを出し抜き、全員で逃げる計画を練る。","グレイス＝フィールドハウスのエマ、ノーマン、レイは、イザベラの監視をかいくぐって脱獄を図る。","W",2019],
+["鬼滅の刃","きめつのやいば きめつ 鬼滅","家族に起きた悲劇をきっかけに、少年が家を離れる。","唯一生き残った妹の体が変わってしまった。元に戻す手掛かりを求めて兄が旅をする。","炭を売りに出た間に一家を襲ったのは人を食らう鬼。妹は日光を避けて箱の中に隠れる。","嗅覚に優れた少年が水の呼吸を修め、日輪刀を手に鬼を狩る組織へ入る。","竈門炭治郎は禰豆子を人間に戻すため、善逸や伊之助と鬼殺隊で戦い、鬼舞辻無惨を追う。","W",2019],
+["ぼくたちは勉強ができない","ぼくたちはべんきょうができない ぼく勉 ぼくべん","進学を夢見る苦学生が、難しい条件付きの推薦話を持ちかけられる。","学校から頼まれたのは、自分以上に才能のある同級生たちの教育係だった。","文系の天才は理系志望、理系の天才は文系志望。二人とも行きたい分野だけが苦手だ。","大学の学費免除を目指して二人の天才を教えるうち、水泳部の幼なじみの英語まで見ることに。","唯我成幸は特別VIP推薦を懸け、古橋文乃、緒方理珠、武元うるかの志望校合格を支える。","W",2019],
+["Dr.STONE","どくたーすとーん ドクスト ドクターSTONE drストーン","何もないところから、失われた暮らしを一つずつ取り戻していく。","目を覚ますと、知っていた街は消え、自然に覆われた世界が広がっていた。","全人類が石に変わって数千年。先に復活した高校生は仲間を元に戻す方法を探る。","石器時代のような環境で、実験を繰り返して薬も電気も通信機もゼロから作り上げる。","石神千空が大樹やクロムらと科学王国を築き、人類の石化を解いて文明を再建する。","W",2019],
+["呪術廻戦","じゅじゅつかいせん 呪術回戦 jjk","仲間を助けようとした高校生が、危険なものを抱え込んだ。","怪力の少年が所属するオカルト研究会で、先輩たちが古いお札をはがしてしまう。","人の負の感情から生まれた怪物に対抗するため、少年は封印されていた指を飲み込む。","呪いの王の器になった少年が、死刑を猶予され、残る指を集めるため専門の学校に入る。","両面宿儺を宿した虎杖悠仁は、五条悟のもとで伏黒恵、釘崎野薔薇と呪霊を祓う。","W",2020],
+["BASTARD!! -暗黒の破壊神-","ばすたーどあんこくのはかいしん","窮地の国を救えるのは、かつて世界を脅かした男だった。","強大な軍勢に攻め込まれ、神官の娘が禁じられた封印を解く。","心優しい少年の内側に眠るのは、傲慢で破壊的な伝説の魔法使い。","少女のキスで目覚めた魔人が、かつて自分の部下だった四天王の軍勢と激突する。","ヨーコがルーシェの中からダーク・シュナイダーを呼び覚まし、破壊神アンスラサクス復活の危機に挑む。","W",2022],
+["チェンソーマン","ちぇんそーまん chainsawman","少年のささやかな夢は、普通の食事と普通の暮らしだった。","父の借金を返すため、小さな相棒と危険な仕事をこなす毎日。","雇い主に裏切られて殺された少年が、ペットのように連れ添った悪魔と契約して蘇る。","胸のスターターを引けば頭と両腕から回転する刃が飛び出す。働き先は公安の悪魔退治部隊だ。","ポチタを心臓に宿したデンジは、マキマに拾われ、早川アキやパワーとデビルハンターとして働く。","W",2022],
+["僕とロボコ","ぼくとろぼこ ボクロボ","友達の家と同じものをねだった少年に、予想外の相棒がやって来る。","我が家でもようやく家事を任せられるはずが、かえって仕事が増えそうだ。","一家に一台が当たり前の高性能メイドロボ。少年の家に届いたのは料理も掃除も苦手な一台。","規格外にたくましい膝とすさまじいパワーを持つメイドが、少年漫画のパロディを連発する。","平凡人ことボンドとオーダーメイドのロボコが、ガチゴリラやモツオを巻き込んで大騒ぎ。","W",2022],
+["あやかしトライアングル","あやかしとらいあんぐる あやトラ","幼なじみを守ろうとした少年が、思わぬ姿に変えられる。","二人には昔から不思議な生き物が見える。一方は退治する側、もう一方は仲良くしたい側だ。","人ならざる者を引き寄せる少女を、猫の姿をした強大な妖が狙う。","祓忍の少年は妖の王を封じようとした際、術をかけられて女の子になってしまう。","風巻祭里は花奏すずを狙うシロガネの力を封じるが、性醒流転の術で姿を変えられる。","W",2023],
+["マッシュル-MASHLE-","まっしゅる mashle","静かに暮らしたい少年が、たった一つの得意分野で常識を覆す。","森で育った少年には、誰もが当たり前にできることができない。","能力の欠如が知られると命が危ない。養父と暮らし続けるため、名門校で最上位を狙う。","魔法学校の難題を筋肉だけで突破し、ほうきに乗って空を飛ぶのも脚力でごまかす。","シュークリーム好きのマッシュ・バーンデッドが魔法を使わず、イーストン魔法学校で神覚者を目指す。","W",2023],
+["アンデッドアンラック","あんでっどあんらっく アンデラ","人と関わるのを避けていた少女が、自分を必要とする男に出会う。","少女の体質は他人には災いでも、長く生きすぎた男にとっては希望だった。","触れた人を不幸にする少女と、どんな傷でも再生して死ねない男が組む。","世界の理を否定する異能の持ち主たちが、円卓を囲む組織で過酷な課題に挑む。","「不運」の出雲風子と「不死」のアンディは、最高の死を求めて旅を始め、ユニオンに加わる。","W",2023],
+["夜桜さんちの大作戦","よざくらさんちのだいさくせん 夜桜さん","大切な人を失うのが怖い少年が、にぎやかな家族の一員になる。","唯一心を許せる幼なじみと仲がいいせいで、彼女の兄に命を狙われる。","敵意を向けてくる長男にも家族を殺さない掟がある。少年の生き残る手段は結婚だった。","代々続くスパイ一家の当主と指輪を交わし、普通の高校生が妻を守るため特訓を始める。","朝野太陽が夜桜六美と結婚。最強の兄・凶一郎をはじめ特殊技能を持つきょうだいに囲まれ任務に挑む。","W",2024],
+["逃げ上手の若君","にげじょうずのわかぎみ 逃げ若","周囲に呆れられていた特技が、一族の希望になる。","稽古をさぼってばかりの少年が、裏切りによって一夜で故郷と身分を失う。","得意なのは敵を倒すより、敵の手が届かないところへ身をかわすこと。神官がその才を見抜く。","鎌倉幕府が滅びた後、信濃に逃れた北条氏の少年が、逃げて生き延びることで天下を狙う。","北条時行が諏訪頼重の助けを借り、逃若党の仲間と足利尊氏から鎌倉を取り戻すために走る。","W",2024],
+["アオのハコ","あおのはこ アオハコ","憧れの先輩との距離が、家庭の事情で急に縮まった。","誰より早く練習に来る先輩に恋する男子。二人が毎朝会う場所は体育館だった。","先輩の家族が海外へ行くことになり、部活を続けたい彼女が少年の家で暮らすことに。","バドミントン部の男子と女子バスケ部の先輩が同居。新体操部の幼なじみの想いも動き出す。","栄明高校の猪股大喜は鹿野千夏と暮らしながらインターハイを目指す。そばには蝶野雛もいる。","W",2024],
+["SAKAMOTO DAYS","さかもとでいず サカモトデイズ サカデイ 坂本デイズ","穏やかな暮らしを手に入れた男のもとへ、昔の仕事仲間がやって来る。","恋をして引退し、今は妻子と小さな商店を営む。見た目はすっかり変わったが腕は健在だ。","かつて業界最強と恐れられた男は、家族との約束で襲撃者すら殺せない。","ふっくらした眼鏡の元殺し屋が、心を読める後輩と共に身近な日用品で刺客を撃退する。","坂本太郎が朝倉シンや陸少糖と坂本商店を切り盛りしながら、懸賞金目当ての殺し屋を迎え撃つ。","W",2025],
+["ウィッチウォッチ","うぃっちうぉっち ウイッチウォッチ witchwatch","久々に帰ってきた幼なじみと暮らすことになった少年に、ある使命が課される。","再会を喜ぶ少女は恋に夢中。少年は彼女に迫る災いの予言が気にかかる。","人助けをしようと少女が不思議な力を使うたび、予想外の副作用で学校中が大騒ぎに。","鬼の力を持つ高校生が、魔女修業から戻った幼なじみの使い魔として同居する。","乙木守仁は魔女の若月ニコを守るため、天狗のカンシや狼男のケイゴらと共同生活を送る。","W",2025],
+["あかね噺","あかねばなし あかねはなし","父が夢を断たれる瞬間を目撃した少女が、同じ道を選ぶ。","幼い頃から父の稽古を見てきた少女は、父の芸が間違っていなかったと証明したい。","一人で何役も演じ分け、言葉としぐさだけで客を笑わせる伝統芸能の世界。","真打昇進試験で父を破門した大師匠に認めさせようと、女子高生が落語の高座に上がる。","桜咲朱音は父・阿良川志ん太の師匠である志ぐまに教わり、落語家の最高位・真打を目指す。","W",2026],
+["キルアオ","きるあお キルアオ killblue","仕事一筋だった男に、思いがけず青春をやり直す機会が訪れる。","危険な任務を終えた男性が、目覚めると体だけ子どもに戻っていた。","組織から次に命じられた潜入先は中学校。初めてまともに受ける授業が意外に面白い。","謎の蜂に刺されて39歳から13歳になった伝説の殺し屋が、正体を隠して学園生活を送る。","大狼十三は中学生として学校に潜入し、蜜岡ノレンと出会い、元に戻る手掛かりを探しながら刺客に対処する。","W",2026],
+["PSYREN -サイレン-","さいれん psyren","何げなく拾ったものが、少年を命懸けの世界へ導く。","同じものを持っていた幼なじみが失踪。少年は連続する神隠しの噂を追う。","公衆電話に残されていた赤いカードを使い、怪しい秘密結社に接触する。","荒れ果てた世界で怪物の襲撃をかわし、電話を頼りに帰還を目指すゲームが始まる。","夜科アゲハは雨宮桜子を捜して赤いテレホンカードを使い、サイレンと呼ばれる世界に足を踏み入れる。","W",2026],
+["超巡！超条先輩","ちょうじゅんちょうじょうせんぱい 超巡","新人が組むことになったのは、仕事はできるが尊敬しにくい先輩だ。","繁華街の平和を守る二人。後輩は力自慢、先輩は相手が隠したことまでわかってしまう。","柔道の得意な新米女性警官の配属先には、常識外れの能力を私用にも使う警官がいた。","読心術や千里眼、念動力を駆使する超能力警官と、怪力の後輩が交番で珍事件に挑む。","珍宿の交番で超条巡と一本木直がコンビを組み、超能力と柔道で街の騒動を解決する。","W",2026],
+["とんかつDJアゲ太郎","とんかつでぃーじぇいあげたろう とんかつDJ","家業の修業中に、まったく別の仕事との共通点を見つけた。","渋谷で働く青年が出前先で浴びた音に心を奪われる。","揚げ物を作る手順と客を音楽で盛り上げる技術が、彼には同じに思えた。","豚肉を揚げる職人とフロアをアゲるDJ、二つの道を同時に極めようとする。","とんかつ屋の跡取り・勝又揚太郎が、DJオイリーに弟子入りし、渋谷のクラブでレコードを回す。","P",2016],
+["エルドライブ【ēlDLIVE】","えるどらいぶ eldlive","独り言が多いとからかわれる少年には、ちゃんと話し相手がいた。","自分だけに聞こえる声と会話する中学生が、ある組織にスカウトされる。","採用試験は地球に潜む宇宙人の逮捕。学校で会う優等生がすでに同僚だった。","声の正体は自分の中にいる共生体。少年は宇宙警察の太陽系方面署で働く。","九ノ瀬宙太は相棒ドルーの力を借り、其方美鈴らと宇宙警察エルドライブの任務をこなす。","P",2017],
+["カラダ探し","からださがし 体探し","友人からの頼みをきっかけに、一日が終わらなくなる。","夜になると生徒たちが勝手に学校に集められ、恐ろしい捜し物をさせられる。","校内を徘徊する少女に殺されても翌朝また同じ日が始まる。","赤い人から逃げながら、ばらばらになった同級生の体を集めて棺に納めなければならない。","明日香たち六人が遥から体を探すよう頼まれ、真夜中の校舎で「赤い人」に追われる。","P",2017],
+["悪魔のメムメムちゃん","あくまのめむめむちゃん","立派に仕事をこなすはずの訪問者が、逆に世話を焼かれてしまう。","男子高校生の部屋にやって来たのは、やる気も自信も足りない小さな居候。","人の魂を奪うつもりで現れたが、気が弱すぎてすぐに泣き出す。","見習いのサキュバスが高校生を誘惑しようとするも、毎回仕事を投げ出してしまう。","ひょう太の部屋に来たポンコツ悪魔メムメムが、魂を狙うはずの相手に励まされながら試練に挑む。","P",2018],
+["彼方のアストラ","かなたのあすとら astra","楽しい学校行事のはずが、家に帰るだけで命懸けの冒険になる。","引率の大人はいない。初対面の仲間と食料や水をどう確保するか知恵を絞る。","惑星キャンプに出かけた九人が、謎の球体にのみ込まれ、遠い宇宙空間へ投げ出される。","故郷まで5012光年。無人の宇宙船を拾い、補給できる星を順に巡って帰る計画を立てる。","カナタとアリエスたちB5班はアストラ号で帰還を目指し、自分たち九人が集められた理由を探る。","P",2019],
+["モグモグモギュー","もぐもぐもぎゅー","家業を継ぐ少年に、頼んでもいない助っ人が現れる。","小学生を一人前の料理人にしようと、妙な相棒が修業を始める。","お店の客を増やす手段は、地面を高速で掘り進んで世界中から連れてくること。","ラーメン屋の跡取りを育てるのは、モグラの形をしたロボットだった。","「ラーメンつちや」のカイトとモグロイドのモギューが、穴掘りとラーメン作りで大騒ぎ。","P",2020],
+["EX-ARM エクスアーム","えくすあーむ exarm","事故に遭った高校生が、ずっと先の未来で意識を取り戻す。","機械が苦手だった少年が目を覚ますと、自分の体がどこにもない。","残ったのは脳だけ。機械に入り込んで操る力で警察官たちを救う。","2030年の東京で、超兵器の一つになった少年が、警察の対策課と同種の兵器を追う。","夏目アキラはEX-ARMのナンバー00として、上園美波やアンドロイドのアルマと戦う。","P",2021],
+["終末のハーレム","しゅうまつのはーれむ","治療を終えて目覚めた青年を待っていたのは、別れ際に想像した未来とは違う世界だった。","眠っていた五年間に、世界の人口構成が激変し、大切な人も行方不明になった。","謎のウイルスで男性のほとんどが死亡。免疫を持つわずかな生存者は厳重に保護される。","人類存続のため子孫を求められる青年は、それを断り、幼なじみの消息と感染の原因を探る。","水原怜人はMKウイルスが広がった世界で、橘絵理沙と再会するため特効薬の研究に挑む。","P",2022],
+["阿波連さんははかれない","あはれんさんははかれない あはれん","隣の席の子と仲良くしたいのに、最初は全く手応えがない。","落とした消しゴムを渡した翌日、二人は驚くほど近くなっていた。","声が小さい女の子と、無表情のまま大胆な想像を膨らませる男子の高校生活。","人との距離感をつかむのが苦手な少女は、隣の男子の顔にぴたりとくっつくほど近づく。","ライドウくんが小柄な阿波連れいなと、近すぎたり遠すぎたりする距離を少しずつ縮めていく。","P",2022],
+["SPY×FAMILY","すぱいふぁみりー すぱいふぁみり スパファミ スパイファミリー spyfamily","仕事のために集まった他人同士が、本当の家族らしくなっていく。","重要人物に近づく条件は、短期間で子どもを名門校へ入学させること。","父にも母にも隠し事があり、娘だけは両親の秘密を両方とも知っている。","東西の戦争を防ぎたいスパイ、殺し屋の妻、心を読める娘が互いに正体を隠して暮らす。","黄昏ことロイド・フォージャーがアーニャを引き取り、ヨルと結婚してオペレーション〈梟〉に挑む。","P",2022],
+["サマータイムレンダ","さまーたいむれんだ サマレン","久しぶりに帰った故郷で、大切な人の死に疑問を抱く。","葬儀のため島に戻った青年は、幼なじみの死が単なる海の事故ではないと聞く。","島には自分と同じ姿のものを見ると死ぬという言い伝えがある。","島民と入れ替わる「影」を相手に、自分が死ぬたびに少しずつ短くなる時間をやり直す。","網代慎平は日都ヶ島で小舟潮の死の謎を追い、夏祭りに迫る惨劇をタイムループで阻もうとする。","P",2022],
+["ロマンティック・キラー","ろまんてぃっくきらー ロマキラ","平穏な生活を取り戻すため、少女は次々に訪れる幸運を拒む。","大好きな三つのものを取り上げられ、代わりに異性との出会いを用意された。","ゲーム、チョコ、猫を愛する女子高生が、恋愛ゲームのような展開を全力で避ける。","少子化対策を進める魔法使いが、イケメンとの同居や幼なじみとの再会を仕組んでくる。","星野杏子は魔法使いリリに趣味を奪われ、香月司や速水純太との恋愛イベントを切り抜けようとする。","P",2022],
+["地獄楽","じごくらく","死を望んでいた男が、自分にはまだ帰りたい場所があると気づく。","どんな処刑にも耐える囚人に、ある任務を果たせば無罪になると告げられる。","罪人たちが一人ずつ処刑人を伴って海を渡り、極楽と噂される島で薬を探す。","愛する妻との再会を願う抜け忍が、花と怪物に覆われた島で不老不死の仙薬を求める。","がらんの画眉丸と山田浅ェ門佐切が、幕府の命で神仙郷に上陸し、謎の天仙たちと対峙する。","P",2023],
+["鴨乃橋ロンの禁断推理","かものはしろんのきんだんすいり 鴨ロン","実力があるのに仕事ができない男と、やる気だけはある男が組む。","事件を解決したい若い刑事が、家に引きこもる元天才の力を借りる。","名探偵を目指していた男には、犯人が生きて捕まらないという致命的な欠点がある。","推理を禁じられた男が謎を解き、無意識に犯人を死に追いやる前に相棒の刑事が救う。","探偵養成学校BLUEを追われた鴨乃橋ロンが、トトこと一色都々丸と組んで難事件に挑む。","P",2023],
+["魔都精兵のスレイブ","まとせいへいのすれいぶ まとスレ","将来に悩む少年が、危険な世界で意外な適性を見いだされる。","迷い込んだ異界で女性の指揮官に救われ、彼女の命令で力を発揮する。","異界の桃が特殊能力を授けるのは女性だけ。少年は他人の能力で変身して戦う。","魔防隊の寮を管理する傍ら、組長の能力で戦闘形態となり、醜鬼を倒すと報酬を受ける。","和倉優希は羽前京香の能力「無窮の鎖」で力を得て、魔防隊七番組の仲間と魔都で戦う。","P",2024],
+["姫様“拷問”の時間です","ひめさまごうもんのじかんです 姫様拷問","大事な秘密を守るはずの人物が、毎回あっさり口を割る。","捕虜となった騎士団長は戦場では無敵。それでも牢屋では連敗続きだ。","敵の用意する尋問道具は焼きたてのパンやたこ焼き、ときにはかわいい動物。","しゃべる聖剣が制止する横で、王女が魔王軍のおもてなしに屈し、王国の秘密を話してしまう。","捕らわれの姫様にトーチャー・トルチュールが極上の誘惑を用意。聖剣エクスの心配をよそに今日も屈する。","P",2024],
+["道産子ギャルはなまらめんこい","どさんこぎゃるはなまらめんこい 道産子ギャル","見知らぬ土地で、気さくな同級生が少年の毎日を変える。","都会から転校してきた少年が、目的地までの距離を読み違えて雪の中で途方に暮れる。","真冬でも短いスカートの金髪の女の子とバス停で出会い、翌日教室で再会する。","東京育ちの男子が北海道北見市で、方言を話すギャルとスキーや雪国の暮らしを楽しむ。","四季翼は北海道で冬木美波に出会い、秋野沙友理や夏川怜奈たちとも親しくなる。","P",2024],
+["忘却バッテリー","ぼうきゃくばってりー 忘バ","二度と会いたくなかった天才たちに、意外な場所で再会する。","競技を諦めた少年たちが進んだ無名校に、中学時代の最強コンビがいた。","剛腕投手は相変わらずだが、冷静だった頭脳役は冗談ばかり言う別人のようになっていた。","かつての天才捕手は記憶喪失で野球のルールすら知らない。敗れた側も仲間になって再出発する。","清峰葉流火と要圭が都立小手指高校に進学。山田、藤堂、千早ともう一度バッテリーの力を取り戻していく。","P",2024],
+["怪獣8号","かいじゅうはちごう かいじゅう8ごう 怪獣八号 kaiju8","一度諦めた夢に再挑戦する大人が、思わぬ秘密を抱える。","憧れの部隊が活躍した後の清掃が仕事。幼なじみはすでに最前線の隊長だった。","32歳で採用試験を受け直すと決めた矢先、口から小さな生き物が飛び込んできた。","討伐対象の怪獣に自分自身が変身するようになり、識別番号まで付けられたまま防衛隊を志す。","日比野カフカは怪獣8号の正体を隠し、市川レノと共に亜白ミナの隣で戦う夢を追う。","P",2024],
+["ラーメン赤猫","らーめんあかねこ","ある店で採用の決め手になったのは、面接で正直に話した意外な好みだった。","接客も調理もこなす店員たち。新人が任された大事な仕事は従業員の身だしなみを整えること。","全員が毛だらけなので、食品に毛が入らないよう裏方のブラッシングが欠かせない。","猫たちだけで営むラーメン店が、犬派と答えた人間の女性を採用。麺を作るのは大きな虎だ。","社珠子が文蔵の店で、佐々木やハナたちのブラシがけを担当し、虎のクリシュナと親しくなる。","P",2024],
+["2.5次元の誘惑","にてんごじげんのりりさ にてんごじげんのゆうわく にごリリ 2.5次元のリリサ","架空の人物一筋だった少年の前に、理想を形にしたい後輩が現れる。","たった一人の部室に来た女の子は、少年が愛するヒロインの大ファンだった。","先輩は撮影役、後輩は衣装を手作りしてキャラクターになりきる役を引き受ける。","漫画研究部で始めたコスプレ撮影が本格化し、二人でイベントに写真集を持ち込む。","奥村正宗は天乃リリサが扮する天使リリエルに感動し、彼女の専属カメラマンとして活動を始める。","P",2024],
+["ダンダダン","だんだだん dandadan","正反対の二人が、どちらの言い分が正しいか確かめようとする。","互いが信じないものの存在を証明するため、夜の別々の危険スポットへ出かけた。","幽霊を信じる女子は宇宙人に遭遇し、宇宙人を信じる男子は幽霊に出くわす。","超能力に目覚めた霊媒師の孫と、トンネルの老婆に呪われた少年が、失われた金の玉を探す。","モモとオカルンがセルポ星人やターボババアに遭遇。怪異と宇宙人に挑むうちに恋が芽生える。","P",2024],
+["株式会社マジルミエ","かぶしきがいしゃまじるみえ マジルミエ","就職活動で苦労する学生に、思いがけない業界から声がかかる。","面接中に起きた緊急事態で、準備の良さと抜群の記憶力が人助けに役立つ。","採用されたのは小さなベンチャー企業。技術者の支援を受け、空を飛んで災害現場へ向かう。","怪異退治を請け負う魔法少女が職業になった社会で、新入社員が業務用の魔法を学ぶ。","桜木カナは先輩の越谷仁美と共に、重本社長が率いる株式会社マジルミエの魔法少女として働く。","P",2024],
+["ヴィジランテ -僕のヒーローアカデミア ILLEGALS-","ゔぃじらんて びじらんて ヴィジランテ ヒロアカ vigilante","夢を諦めても、人助けだけはやめられなかった。","ちょっとした親切を繰り返していた大学生が、路上で活動する二人と知り合う。","力の使用に資格が必要な社会で、公認されないまま街のトラブルに立ち向かう。","地面を滑る個性の青年と、拳で悪党を倒す自警団員、跳び回る地下アイドルの三人組。","鳴羽田で灰廻航一がナックルダスターやポップ☆ステップと出会う。デクたちの時代より前の非合法ヒーロー譚。","P",2025],
+["タコピーの原罪","たこぴーのげんざい タコピー","笑顔にしたいという善意が、かえって事態を悪化させる。","地球の事情を何も知らない訪問者が、いつもうつむいている小学生と出会った。","学校でも家でも追い詰められ、愛犬だけが心の支えの少女。友達は不思議な道具で手を貸す。","タコに似た宇宙人が、取り返しのつかない出来事をやり直すため時間を戻せるカメラを使う。","ハッピー星から来たタコピーは久世しずかを救おうとし、まりなや東くんの苦しみにも触れていく。","P",2025],
+["正反対な君と僕","せいはんたいなきみとぼく 正反対","自分にないものを持つ相手に、いつしか心を引かれていた。","周りに合わせてしまうにぎやかな女の子と、自分の意見をはっきり言う静かな男の子。","隣の席の彼と話したくてついからかう少女。二人きりで帰る機会に勇気を出す。","手をつないで帰ったことを噂され、とっさに否定した女子高生が、改めて自分の気持ちを伝える。","鈴木みゆと谷悠介が付き合い始め、考え方や友達付き合いの違いを一緒に乗り越えていく。","P",2026],
+["マリッジトキシン","まりっじときしん","妹の幸せを守るため、不器用な男が人生最大の難題に挑む。","実家の跡継ぎ問題を解決するには、自分が結婚相手を見つけなくてはならない。","裏社会で生きてきた男が、仕事で始末するはずの相手に恋愛指南を頼む。","毒を操る殺し屋が、すご腕の結婚詐欺師をアドバイザーにして婚活を始める。","毒使いの下呂ヒカルは城崎メイの助言を受け、命懸けの仕事の先で生涯の伴侶を探す。","P",2026],
+["左ききのエレン","ひだりききのえれん 左利きのエレン","かつて出会った圧倒的な才能を、働き始めた今も忘れられない。","仕事で壁にぶつかった青年が、高校時代のある出会いを思い出す。","広告会社で奮闘するデザイナーと、自分の才能に苦しみながら世界に挑む画家の道が交差する。","横浜で見た美術館の壁の落書きが、何者かになりたい少年と左手で描く天才少女を結びつけた。","朝倉光一は広告の世界で懸命に働き、山岸エレンはニューヨークで画家として自分の才能と向き合う。","P",2026],
+["鬼神童子ZENKI","きしんどうじぜんき 鬼神童子ゼンキ","家に伝わる封印を解いた少女が、厄介な相棒を得る。","伝説の守り手を呼び出したはずが、現れたのは生意気な子どもだった。","欲望につけ込んで人を怪物にする不気味な実が町に広がる。","祓い師の少女が呪文を唱えると、小さな鬼が巨大な鬼神の姿を取り戻す。","役小角の子孫・役小明が前鬼の封印を解き、憑依の実が生む怪物や邪神カルマに挑む。","S",1995],
+["ドラゴンドライブ","どらごんどらいぶ ドラドラ","何事も長続きしない少年に、初めて本気になれるものができる。","幼なじみに誘われたゲームで、相性ぴったりのパートナーを選んでもらう。","仮想空間で竜を戦わせる遊び。少年に与えられたのは居眠りばかりする小さな竜。","最弱と思われた白い竜が驚くべき力を示し、二人は裏球と呼ばれる異世界へ向かう。","大空レイジと相棒チビスケが、体感ゲームの枠を越えて竜の世界の命運を背負う。","S",2002],
+["冒険王ビィト","ぼうけんおうびぃと 冒険王ビート","幼い少年が、憧れの人たちの夢と力を引き継ぐ。","世界を苦しめる怪物を狩るため、倒した敵に応じた報酬と経験を得る仕事を選ぶ。","自分を守って傷ついた五人の戦士が、命を込めた武器を一つずつ少年に託す。","五つの才牙を使い分ける少年が、魔人の支配する暗黒の世紀を終わらせようと旅に出る。","ゼノン戦士団の意志を継いだビィトが、幼なじみのポアラと魔人退治の旅を続ける。","S",2004],
+["増田こうすけ劇場 ギャグマンガ日和","ますだこうすけげきじょうぎゃぐまんがびより ギャグ日","毎回のように時代も主人公も変わる、短くて妙な物語の数々。","歴史の教科書で見た人物が、偉人らしからぬ言動で相方を困らせる。","ひどく頼りない上司や師匠と、容赦のない部下や弟子の掛け合いが続く。","聖徳太子と小野妹子が騒いだかと思えば、松尾芭蕉と曽良の旅や動物の名探偵が登場。","太子の木造建築、うさみちゃんの名推理、芭蕉の珍道中をハイテンポで描く増田こうすけ原作の短編アニメ。","S",2005],
+["ロザリオとバンパイア","ろざりおとばんぱいあ ロザバン","進学先に困った少年が、偶然入れた学校で運命の出会いを果たす。","最初にできた友達は美しい少女。だが、この学園で自分の正体を知られると命が危ない。","生徒は全員、人間の姿に化けた妖怪。たった一人の人間である少年の血を少女が気に入る。","首元の十字架を外すと、おっとりした吸血鬼の少女が銀髪の強い別人格に変わる。","青野月音は陽海学園で赤夜萌香と出会い、ロザリオの封印を解いて裏萌香の力を借りる。","S",2008],
+["テガミバチ","てがみばち letterbee","幼い頃に助けてくれた人を追って、少年は同じ仕事に就く。","暗い世界の危険な道を越え、人から人へ大切なものを届ける仕事だ。","かつて自分自身が届け物として運ばれた少年が、今度は配達する側になる。","人工太陽が照らす国で、手紙に宿る心を食らう巨大な虫に、心を弾にした銃で挑む。","ラグ・シーイングは相棒ニッチと共に郵便配達人テガミバチとなり、恩人ゴーシュを捜す。","S",2009],
+["カッコカワイイ宣言！","かっこかわいいせんげん カコカワ","本人たちは真剣なのに、言えば言うほど格好がつかない。","学校や職場で、自意識たっぷりの男女が予想外の言動を披露する。","美男美女ばかりを描くと宣言された世界だが、登場人物の顔立ちには妙な共通点がある。","やけに顔の中心に寄った目鼻立ちのキャラクターたちが、自信満々で見栄を張る。","かおちゃんや先輩と後輩たちが独特の決め顔で登場する、地獄のミサワ原作の短編ギャグ。","S",2010],
+["青の祓魔師","あおのえくそしすと あおのふつまし 青エク","育ての父を失った少年が、自分の出生と向き合う。","双子の兄弟のうち、けんかっ早い兄が人間とは違う力を受け継いでいた。","悪魔の血を引く自分を守った神父の仇を討つため、悪魔を倒す専門家を志す。","青い炎を宿す魔神の息子が、祓魔師を育てる塾に入り、弟が講師だと知る。","サタンの息子・奥村燐は降魔剣に力を封じ、弟の雪男や仲間と正十字学園で悪魔に挑む。","S",2011],
+["貧乏神が！","びんぼうがみが","何もかも持っている少女のもとへ、それを取り上げに変な相手が来た。","容姿、成績、財力に恵まれた高校生には、自分では気づかない困った体質がある。","本人が幸せになる裏で、周りの人々から幸運のエネルギーを吸い取っていた。","世界の運の均衡を戻すため、貧乏神が少女のあり余る幸福を回収しようと居座る。","超幸運な桜市子と、巨大な注射器を持ち出す貧乏神・紅葉が幸福エナジーを奪い合う。","S",2012],
+["終わりのセラフ","おわりのせらふ 終セラ","家族同然の仲間を失った少年が、復讐のために強さを求める。","謎のウイルスで大人たちが死に、残された子どもたちは地下の都市に連れていかれた。","吸血鬼の食料として扱われていた孤児たちが、地上への脱出を試みる。","一人だけ逃げ延びて人間の軍に入った少年は、死んだと思った親友と敵同士で再会する。","百夜優一郎は日本帝鬼軍の月鬼ノ組で鬼呪装備を手にし、吸血鬼になった百夜ミカエラを救おうとする。","S",2015],
+["血界戦線","けっかいせんせん bbb","家族を救う手掛かりを求めて、大都会に来た少年が秘密組織に入る。","かつてニューヨークだった街では、人間と異世界の住民が当たり前に暮らす。","妹が視力を失った代わりに、少年の目は普通なら見えないものまで見通すようになった。","神々の義眼を持つ少年が、血を武器にする超人たちと異界都市の均衡を守る。","レオナルド・ウォッチがヘルサレムズ・ロットでクラウス率いる秘密結社ライブラに加わる。","S",2015],
+["双星の陰陽師","そうせいのおんみょうじ 双星","反発し合う二人が、世界を救うため夫婦になれと告げられる。","過去の事件で戦いをやめた少年と、戦うことに全てを懸ける少女が出会う。","異界から現れる化け物を祓う二人には、それぞれ失った大切な人がいる。","二人の陰陽師の間に生まれる子こそ、すべてのケガレを消す最強の存在だという。","焔魔堂ろくろと化野紅緒が「双星」の称号を与えられ、禍野に巣食うケガレに挑む。","S",2016],
+["この音とまれ！","このおととまれ この音","一人になった部長のもとに、最も似合わなそうな新入生がやって来た。","廃部を避けたい文化部に、不良と噂される少年と名家の娘が加わる。","亡き祖父が作った部を守りたい初心者と、幼い頃から伝統音楽を学んできた天才少女。","指に爪をつけて弦をはじく。ばらばらだった高校生たちが箏の合奏で全国大会を目指す。","時瀬高校箏曲部の倉田武蔵、久遠愛、鳳月さとわたちが、互いの音に耳を澄ませて一曲を作り上げる。","S",2019],
+["ド級編隊エグゼロス","どきゅうへんたいえぐぜろす エグゼロス","かつて明るかった幼なじみが変わった理由は、幼い日の事件にあった。","人々からある感情を奪い、人類の衰退を狙う侵略者が現れる。","高校生たちは敵が奪おうとする欲求そのものを、逆に戦う力に変えている。","地球防衛隊の高校生が、心の高ぶりをエネルギーに変える装置でキセイ蟲に挑む。","炎城烈人と星乃雲母が、地球防衛隊さいたま支部の仲間とHネルギーを使って戦う。","S",2020],
+["憂国のモリアーティ","ゆうこくのもりあーてぃ 憂モリ","理想の社会を作るため、自ら悪役になることを選んだ兄弟がいた。","生まれた家で人生が決まってしまう国で、貴族の長男が二人の孤児と出会う。","舞台は19世紀の英国。数学教授が裏で虐げられた人々の復讐を設計する。","階級制度を壊そうと犯罪を仕組む相談役が、やがて名探偵シャーロック・ホームズと対峙する。","ウィリアム・ジェームズ・モリアーティがアルバート、ルイスと共に、犯罪卿として大英帝国を変えようとする。","S",2020],
+["怪物事変","けものじへん かいぶつじへん","村で孤立していた子が、事件を調べに来た男に居場所を与えられる。","動物の死体が相次いで見つかる山村で、探偵は畑仕事ばかりしている少年に目を留める。","泥にまみれ、痛みにも平気な少年は、人と人ならざるものの間に生まれた。","屍鬼の血を引く少年が、化け狸の探偵と東京へ出て、怪物の起こす事件を調べる。","夏羽は隠神探偵事務所で織や晶と出会い、両親の手掛かりを探しながら怪物の依頼を解決する。","S",2021],
+["プラチナエンド","ぷらちなえんど platinumend","生きる希望を失った少年が、途方もない選考に巻き込まれる。","命を救った存在が、自由と愛を与えると言って特別な道具を授ける。","空を飛ぶ翼と、人の心を変える赤い矢。ほかにも似た力を持つ候補者がいる。","十三人の人間がそれぞれ天使に選ばれ、999日以内に次の神を決める。","架橋明日は天使ナッセに救われ、幼なじみの花籠咲と共に神候補メトロポリマンの脅威に立ち向かう。","S",2021],
+["大正オトメ御伽話","たいしょうおとめおとぎばなし 大正処女御伽話","人生を諦めかけた青年の家に、見知らぬ少女がやって来た。","事故の後、家族から遠ざけられた青年は山の中の一軒家で孤独に暮らしている。","父が息子の世話をさせるために連れてきたのは、借金を背負った家の娘だった。","大正時代、右手の自由を失った悲観屋の御曹司が、白無垢で訪ねてきた許嫁に救われていく。","千葉の山奥に隠された志磨珠彦は、妻となるために来た立花夕月の明るさに少しずつ心を開く。","S",2021],
+["カワイスギクライシス","かわいすぎくらいしす カワクラ","仕事である場所を調査しに来た女性が、未知の魅力に屈する。","文明の進み具合を見て星を滅ぼすつもりが、立ち寄った店で考えが変わる。","宇宙から来た調査員は、地球の小動物がかわいすぎて冷静な報告すらできなくなった。","猫カフェの衝撃を受けた宇宙人が、黒猫を家族に迎え、仲間にも地球のペットを紹介する。","宇宙帝国アザトスのリザ・ルーナは愛猫よぞらに夢中。地球の命運を動物たちのかわいさが左右する。","S",2023],
+["ダークギャザリング","だーくぎゃざりんぐ darkgathering","過去の傷を乗り越えようと始めたアルバイトで、苦手なものに何度も出会う。","大学生の家庭教師が、小学生の教え子に夜の危険な名所へ連れ回される。","霊を引き寄せる青年と、亡き母の魂を奪った存在を捜す少女が心霊スポットを巡る。","二重の瞳を持つ少女が強力な悪霊を捕らえ、ぬいぐるみを使って別の霊と戦わせる。","幻燈河螢多朗は寶月夜宵と幼なじみの詠子に同行し、母を連れ去った空亡に挑むため悪霊を集める。","S",2023],
+["BLACK TORCH","ぶらっくとーち ブラックトーチ","けがをした動物を助けた少年が、今度はその動物に命を救われる。","祖父に鍛えられた少年は動物と話せる。拾った黒猫の口ぶりは妙に尊大だった。","黒猫は古くから生きる物ノ怪。命を落としかけた少年と融合して傷を治す。","忍者の末裔が強大な妖の力を宿したことで、国の秘密組織から監視されることになる。","我妻弐郎は黒猫姿の羅睺と一体化し、公儀隠密局の対物ノ怪部隊ブラックトーチに加わる。","S",2026],
+["少年アシベ","しょうねんあしべ ゴマちゃん","男の子が道で拾ったものが、家族や近所の人気者になる。","大きな声の小学生が、小脇に抱えられる白い動物と暮らし始める。","魚屋のトラックから落ちたのは、魚を食べる側の海の赤ちゃんだった。","キューと鳴き、泳ぎが得意なゴマフアザラシが、町の人々を巻き込んで大騒ぎ。","芦屋アシベがゴマちゃんを拾い、父ちゃんや母ちゃん、学校の友達とのにぎやかな日常が始まる。","Y",1991],
+["サラリーマン金太郎","さらりーまんきんたろう","幼い子を抱えた男が、畑違いの世界で再出発する。","海で人命救助をした縁で、大企業に入った新人が古い慣習にぶつかる。","漁師から建設会社の社員になった男には、全国の不良を束ねていた過去がある。","元暴走族の総長がスーツに着替え、持ち前の度胸で社内の派閥争いや工事現場の問題に挑む。","息子の竜太を育てる矢島金太郎がヤマト建設に入社し、型破りな会社員として道を切り開く。","Y",2001],
+["GANTZ","がんつ","命を落としたはずの人々が、知らない部屋に集められる。","線路に落ちた人を助けようとした高校生二人が、電車にはねられた直後に再会する。","部屋からは出られず、武器とぴったりした黒いスーツを渡されて突然街へ転送される。","謎の黒い球体が標的の星人を指定し、戦いが終わるたびに生存者を採点する。","玄野計と加藤勝はマンションの一室でガンツに命じられ、ねぎ星人をはじめ異形の敵との戦いに挑む。","Y",2004],
+["エルフェンリート","えるふぇんりーと elfenlied","海辺で助けた少女には、本人も知らない残酷な過去があった。","施設から逃げ出した少女は銃撃を受け、無邪気な別人格を見せるようになる。","鎌倉で暮らす大学生たちが、頭に小さな角があり、言葉をほとんど話せない少女をかくまう。","見えない腕を操る新人類の少女。追手が近づくと、穏やかな人格の奥から危険な姿が現れる。","コウタとユカが楓荘で保護した「にゅう」の正体は、ベクターを操るディクロニウスのルーシーだった。","Y",2004],
+["カッパの飼い方","かっぱのかいかた 河童の飼い方","一人暮らしの男が、小さな同居人の世話に奮闘する。","店で見かけて連れ帰ったペット。食事やしつけに頭を悩ませつつ愛情が深まる。","懐かしい昭和の町では、昔話に出てくる水辺の生き物を普通に買うことができる。","甲羅を背負い、頭のお皿が乾くと困る小さな妖怪と飼い主の共同生活。","坂本さんはペットショップで買った河童に「かぁたん」と名付け、手探りで育て始める。","Y",2004],
+["サムライガン","さむらいがん samuraigun","過去の傷を抱えた男が、表と裏の顔を使い分ける。","昼は町で働き、夜になると権力に守られた悪人を追い詰める。","時代は幕末。幕府に対抗する組織の戦士たちは、刀以外の武器も使いこなす。","仮面と特別な装備で正体を隠した銃使いの侍たちが、庶民を苦しめる者に制裁を下す。","七号丸こと市松はサムライガンの仲間と共に動き、幕府の追手と銃火を交える。","Y",2004],
+["おくさまは女子高生","おくさまはじょしこうせい 奥様は女子高生","二人で暮らしていることを、周囲には絶対知られてはいけない。","家では親しいのに、学校では何でもないように振る舞わなければならない。","友人たちが憧れる学校の先生の家で、主人公は日々の家事をこなしている。","高校生のヒロインと物理教師は、周囲に結婚を隠したまま新婚生活を送っている。","小野原麻美は高校に通いながら夫の市丸恭介と暮らし、父と交わした約束を守ろうと奮闘する。","Y",2005],
+["B型H系","びーがたえっちけい BがたHけい","自信満々に見える少女が、恋の第一歩でつまずく。","高校入学を機に大胆な目標を立てたのに、いざ相手を前にすると空回り。","美人で人気のある少女が、なぜか地味でカメラが趣味の同級生を猛アタックの相手に選ぶ。","経験が少なそうで誘いやすいと思った男子に、恋愛初心者の自分が本気でひかれていく。","妄想ばかり先走る山田と、写真好きの小須田崇。二人の距離がなかなか縮まらない学園ラブコメ。","Y",2010],
+["ZETMAN","ぜっとまん ゼットマン","育った環境の違う二人が、それぞれの正義を追い求める。","一人は路上で暮らす少年。もう一人は裕福な家に育ち、テレビのヒーローに憧れた。","企業が生み出した異形の生命体が人間社会に紛れ込み、二人は別々の方法で怪物に挑む。","手に輪の印を持つ少年は自ら変身し、御曹司は科学の力で正義の装備を作る。","神崎人の中に眠るゼットと、天城高雅のアルファス。プレイヤーとの戦いで二人の正義が交わる。","Y",2012],
+["キングダム","きんぐだむ kingdom","身分の低い少年が、友と誓った途方もない夢を追う。","剣の稽古を重ねた親友が宮廷に召し上げられたことで、少年は国の争いに巻き込まれる。","親友とうり二つの若い王が、弟の反乱で王座を追われていた。","中国の戦国時代。天下の大将軍を志す少年が、中華統一を掲げる秦王と手を結ぶ。","漂の夢を背負った信は嬴政と出会い、河了貂や羌瘣らと共に飛信隊を率いて戦場を駆ける。","Y",2012],
+["極黒のブリュンヒルデ","ごくこくのぶりゅんひるで 極黒","亡くしたはずの幼なじみに生き写しの少女が転校してきた。","星を眺める少年は、二人で交わした宇宙人の存在を証明する約束を今も守っている。","転校生は彼を知らないと言うが、予告された事故から不思議な力で助けてくれる。","研究所を逃げ出した魔法使いたちは、生き延びるために定期的に薬を飲まなければならない。","天文部の村上良太は黒羽寧子や佳奈たちをかくまい、命綱の鎮死剤を手に入れようとする。","Y",2014],
+["テラフォーマーズ","てらふぉーまーず terraformars","遠い昔に人間が始めた計画が、後の世代に恐ろしい結果をもたらす。","人類の新しい住まいを作るために送り込んだ生物が、想像を超える進化を遂げた。","宇宙船の乗員たちは特殊な手術で地球のさまざまな生き物の能力を得ている。","火星の環境を変えるために放たれたゴキブリが、屈強な人型になって人類に襲いかかる。","膝丸燈や小町小吉が乗るアネックス1号は、病の手掛かりを求めて火星のテラフォーマーと戦う。","Y",2014],
+["東京喰種トーキョーグール","とうきょうぐーる 東京グール tokyo ghoul","憧れの女性との初デートを境に、いつもの食事ができなくなった。","事故で重傷を負った大学生は、一緒にいた女性の臓器を移植されて一命を取り留める。","好物も受けつけないのに、なぜか人間の匂いには食欲が湧く。コーヒーだけは飲めた。","人を食べる種族と人間の間に立たされた青年が、同じ秘密を持つ人々の喫茶店に救われる。","神代利世の臓器で半喰種になった金木研は、霧嶋董香のいる「あんていく」で二つの世界を知る。","Y",2014],
+["干物妹！うまるちゃん","ひもうとうまるちゃん ひものいもうと うまる","誰もが羨む完璧な少女にも、家族しか知らない姿があった。","学校での評判を聞くたび、一緒に暮らす兄は目の前の妹との落差に頭を抱える。","帰宅した途端にぐうたらになり、家事は兄に任せてゲームとお菓子を楽しむ。","ハムスター風のフードをかぶると二頭身に早変わり。コーラとポテチが至福の時間のお供だ。","外では才色兼備の土間うまるが、家では干物妹として兄タイヘイに甘え、秘密の生活を満喫する。","Y",2015],
+["潔癖男子！青山くん","けっぺきだんしあおやまくん","エースの実力は誰もが認めているが、どうしても譲れないこだわりがある。","どれだけ白熱しても、他人と接触したり地面に倒れたりするのを極力避ける。","日本代表にも選ばれる高校生が、試合の後には部室や用具を徹底して洗う。","ヘディングもタックルも汚れるから嫌。スローインには手袋を使うサッカーの天才だ。","富士美高校の背番号10・青山くんは、潔癖を貫きながら財前かおるたちと全国を目指す。","Y",2017],
+["ゴールデンカムイ","ごーるでんかむい 金カム ゴカム","大金が必要な男と、家族の真実を知りたい少女が手を組む。","戦争帰りの男が雪山で命を救われ、狩りに詳しい相棒と宝探しを始める。","隠された財宝の地図はばらばらになり、牢を脱出した男たちが一部分ずつ持っている。","明治の北海道でアイヌの金塊を巡り、脱獄囚の体に彫られた刺青を軍人や元新選組も狙う。","不死身の杉元佐一とアシㇼパは、白石を仲間に加え、鶴見中尉や土方歳三と金塊を奪い合う。","Y",2018],
+["かぐや様は告らせたい～天才たちの恋愛頭脳戦～","かぐやさまはこくらせたいてんさいたちのれんあいずのうせん かぐ告 かぐや様は告らせたい","お互いに好きなのに、二人とも自分からは言い出さない。","周囲からお似合いと評判の優等生二人が、日々小さな駆け引きを続ける。","名門校の生徒会室では、映画の誘いや弁当の一口を巡って高度な心理戦が起きる。","会長と副会長は先に告白したら負けと信じ、相手に愛を打ち明けさせる作戦を練る。","秀知院学園の四宮かぐやと白銀御行が恋の頭脳戦を繰り広げ、書記の藤原千花が計算を狂わせる。","Y",2019],
+["シャドーハウス","しゃどーはうす shadowshouse","大きな屋敷で働き始めた少女が、仕える相手との絆を深める。","使用人たちは主人とよく似た姿をしていて、掃除のほかにも特別な役目を負う。","貴族たちは全身が黒一色で顔が見えず、感情が揺れると煤が出る。","生き人形と呼ばれる子どもたちが、影のような主人の表情を代わりに示し、お披露目に挑む。","明るい生き人形エミリコは主人ケイトの顔として働きながら、シャドー一族の館に潜む秘密を探る。","Y",2021],
+["久保さんは僕を許さない","くぼさんはもぶをゆるさない くぼさんはぼくをゆるさない 久保さん","誰にも気づかれない日々を送る少年に、一人だけよく話しかける子がいた。","出席しているのに欠席扱いされるほど、クラスにいても存在感がない。","隣の席の女子だけは必ず彼を見つけ、ほかの人がどこまで気づかないか実験したがる。","物語のモブでいたい男子を、ヒロインのような美少女がからかっては二人の思い出を増やす。","白石純太をすぐ見つける久保渚咲が、席の近さを生かして彼の目立たない日常を少しずつ変える。","Y",2023],
+["【推しの子】","おしのこ 推しの子 oshinoko","憧れの人をすぐそばで見守れる、思いがけない第二の人生が始まる。","地方の病院に、大好きなアイドルが誰にも言えない事情を抱えて訪れた。","出産を支えるはずだった医師が命を落とし、目覚めたときにはその人の赤ん坊になっていた。","前世の記憶がある双子は芸能界へ。妹は母の夢を追い、兄は母を襲った事件の真相を追う。","B小町の星野アイの子に転生したアクアとルビーが、俳優とアイドルの道から芸能界の光と闇に触れる。","Y",2023],
+["君のことが大大大大大好きな100人の彼女","きみのことがだいだいだいだいだいすきなひゃくにんのかのじょ 100カノ 百カノ ひゃっかの","振られてばかりの少年に、突然出会いの季節が訪れた。","神様から告げられた運命の相手の数が、どう考えても多すぎる。","高校初日に二人と同時に運命の出会い。どちらか一人を選ぶことができない。","結ばれなかった運命の相手は死んでしまう。少年は百人全員を本気で幸せにすると決めた。","愛城恋太郎は花園羽香里と院田唐音の両方と交際を始め、次々出会う彼女たちと恋太郎ファミリーを築く。","Y",2023],
+["スナックバス江","すなっくばすえ","仕事帰りの大人たちが、いつもの場所でくだらない話に花を咲かせる。","一見客が扉を開けると、ひと癖もふた癖もある常連が待ち構えている。","カウンター越しの接客は切れ味抜群。恋愛の悩みも身も蓋もない冗談に変わる。","北海道札幌市、すすきのから少し離れた北24条で、ママとチーママが営む小さな酒場。","バス江ママと明美が、山田やタツ兄、森田らを相手に予測不能なトークを繰り広げる。","Y",2024],
+["九龍ジェネリックロマンス","くーろんじぇねりっくろまんす きゅうりゅう 九龍","職場の先輩への恋が、自分自身についての謎に変わっていく。","懐かしい街で働く女性は、先輩と店に入っただけで以前からの恋人と間違われた。","同じ不動産会社に勤める先輩がかつて愛した女性の写真には、自分と同じ顔が写っていた。","九龍城砦で暮らす女性は、自分にない記憶を周囲が覚えていることに違和感を抱く。","鯨井令子が工藤発に恋をし、もう一人の鯨井と、空に浮かぶジェネリックテラを巡る秘密に迫る。","Y",2025],
+["LIAR GAME","らいあーげーむ ライアーゲーム","人を信じすぎる主人公が、最も向いていない勝負に放り込まれる。","突然届いた大金を巡るゲームで、頼りにした恩師にまで裏切られてしまう。","負ければ莫大な借金を背負う。助けを求めたのは刑務所から出たばかりの頭脳派だった。","一億円を奪い合う嘘つきたちのゲームで、正直者の女子大生と元天才詐欺師が全員の救済を試みる。","神崎直と秋山深一が、ライアーゲーム事務局の仕掛ける少数決などの心理戦で裏をかく。","Y",2026],
+["ワンパンマン","わんぱんまん onepunchman OPM","努力の末に夢をかなえた男は、張り合いのない毎日に悩んでいた。","強敵が街を襲っても、本人にはスーパーの特売日のほうが気がかりだ。","趣味で人助けをする男に、復讐を誓う若いサイボーグが弟子入りを志願する。","髪を失うほどの特訓で強くなりすぎ、どんな怪人も拳の一撃で倒してしまう。","サイタマはジェノスとヒーロー協会に登録。圧倒的な強さとは裏腹に低いランクから出発する。","Y",2015],
+["灼熱の卓球娘","しゃくねつのたっきゅうむすめ 卓球娘","ずっと一番だった少女が、転校生の登場で追われる立場になる。","絶対王者の敗退で全国の勢力図が変わる中、校内の順位にも異変が起きる。","普段は人見知りの新入りが、強い相手とのラリーが続くほど嬉しそうに笑う。","中学の女子卓球部で、ドキドキする試合が大好きな転校生が校内ランクを駆け上がる。","雀が原中学の旋風こよりが上矢あがりと対戦し、二人は仲間として全国の卓球強豪校に挑む。","Y",2016],
+["ライフル・イズ・ビューティフル","らいふるいずびゅーてぃふる","入りたかった部がなくなっていたので、まずは仲間探しから始める。","経験者を集めた新入生四人が、無事に部を復活させて全国を目指す。","重くて硬い専用の上着を身につけ、動かずに集中し続ける精密さが勝負を分ける。","銃から出るのは弾ではなく光。10メートル先の小さな標的を狙う高校の射撃部だ。","千鳥高校の小倉ひかりは泉水、エリカ、雪緒とビームライフル競技に打ち込む。","Y",2019],
+["明日ちゃんのセーラー服","あけびちゃんのせーらーふく あしたちゃん 明日ちゃん","ずっと憧れていたものを身につけた少女が、入学早々驚かされる。","小学生の頃は同級生がいなかった。今度の学校では友達をたくさん作りたい。","母の母校に進学した娘のため、母が昔と同じ制服を手作りしてくれた。","入学してみると周囲は全員ブレザー。一人だけセーラー服で女子校に通うことになる。","私立蠟梅学園中等部の明日小路が、木崎江利花をはじめクラスの一人ひとりと友情を育む。","Y",2022],
+["電影少女 -VIDEO GIRL AI-","びでおがーるあい でんえいしょうじょ ビデオガール","失恋した少年を慰めるため、思いもよらない少女が現れる。","好きな子の恋を応援すると決めた帰り道、少年は不思議なレンタル店に立ち寄る。","借りた映像を再生すると、画面の中の女の子が話しかけて部屋に飛び出してきた。","故障したデッキで再生したせいで、ビデオの少女が本来持たないはずの恋心を抱き始める。","弄内洋太が借りたテープから天野あいが現れ、早川もえみへの片思いを応援しながら洋太にひかれていく。","W",1992],
+["I”s Pure","あいずぴゅあ アイズ Is Pure I's","好きな子の前では、どうしても心と反対のことを言ってしまう。","憧れのクラスメイトと、学校行事の準備を二人で任される幸運が訪れた。","雑誌にも載る美少女との距離が縮まる頃、海外で暮らしていた幼なじみが戻ってくる。","新入生歓迎会のための交換ノートに、二人の名前に共通するアルファベットが記される。","瀬戸一貴は葦月伊織に恋をしている。幼なじみの秋葉いつきも加わり、三人の気持ちが揺れ動く。","W",2005],
+["珍遊記 ～太郎とゆかいな仲間たち～","ちんゆうきたろうとゆかいななかまたち","手のつけられない暴れ者が、真面目な旅人のお供になる。","困り果てた老夫婦が、通りがかった修行中の旅人に養子の更生を頼む。","恐ろしい力を封じられた男は、猿のような小さな姿に変わってしまった。","天竺へ向かう坊主の旅に加わったのは、虎柄のパンツ一丁で暴れ回る元不良。","玄じょうに妖力を奪われた山田太郎が、行く先々で騒動を起こす漫☆画太郎流の西遊記。","W",2009],
+["I'll／CKBC","あいる アイル i'll ckbc","一度は競技を離れようとした少年たちが、互いの存在でまた熱くなる。","自由奔放な天才と、優れた選手を家族に持つ努力家が同じ高校へ。","ぶつかり合いながらも息の合う二人に、強豪校へ移るかどうかという問題が持ち上がる。","神奈川の高校バスケットボール部で、仲間とプレーする喜びと強さへの渇望が交錯する。","国府津高校バスケ部の立花茜と柊仁成が、互いをライバルとして意識しながら自分の進む道を探す。","S",2002],
+["CLAYMORE","くれいもあ クレイモア","人々に求められながら恐れられてもいる戦士が、一人の少年と旅をする。","家族に化けた怪物を倒してくれた女性を追って、村を追われた少年がついてくる。","人間を食べる妖魔を見分けられるのは、自らもその血肉を取り込んだ者たちだ。","銀色の瞳と巨大な剣を持つ半人半妖の女戦士たちは、力を使いすぎると自分も怪物になってしまう。","組織の戦士クレアはラキと旅をし、かつて自分を救ったテレサの仇プリシラを追う。","S",2007],
+["ぼくのマリー","ぼくのまりー","憧れの人に声をかけられない青年が、得意なことに打ち込んだ。","恋に奥手な大学生の部屋には、想い人にそっくりな女の子がいる。","自分で作った相手なら恋もうまくいくと思ったのに、彼女には彼女の意思があった。","科学の天才が片思いの同級生をモデルにアンドロイドを作り、妹として暮らし始める。","雁狩ひろしは真理に似せてマリを造り、その正体を隠しながら人間らしくなっていく彼女に振り回される。","Y",1996],
+["高校鉄拳伝タフ","こうこうてっけんでんたふ TOUGH","父に認められるため、少年は自分より強い相手を求める。","家に伝わる特別な技を学ぶ高校生が、さまざまな流派の実力者に挑む。","打撃も関節技も使いこなす少年の目標は、父から古武術の後継者と認められること。","灘神影流を受け継ぐために闘う高校生の前に、父と因縁のあるプロレスラーが現れる。","キー坊こと宮沢熹一が、父・静虎から教わった技でアイアン木場との激突に挑む。","Y",2002],
+["嘘喰い","うそぐい usogui","勝負を仕掛ける男は、相手が隠した仕掛けまで利用する。","行き詰まった青年が、危険な賭けにも笑って臨む天才と出会う。","巨額の金や命まで賭けられる世界で、負けた側に約束を守らせる組織がある。","中立の立会人を擁する「賭郎」のもと、白髪のギャンブラーが相手の嘘を暴く。","斑目貘と梶隆臣が、賭郎の立ち会うイカサマと読み合いの勝負に挑む。","Y",2012],
+["快傑蒸気探偵団 TV ANIMATION SERIES","かいけつじょうきたんていだん 蒸気探偵団","亡き父の仕事を引き継いだ少年が、街を騒がす事件に挑む。","警察にも頼られる少年探偵が、発明品を操る怪人たちを追いかける。","石炭を燃やす機械が発達し、白い煙が街を覆っている。","蒸気機関が動力の大都市で、少年探偵が看護師の少女や巨大な機械人形と怪事件を解決する。","蒸気都市で鳴滝が鈴々や強力を仲間にし、ル・ブレッドら一筋縄ではいかない怪人に挑む。","U",1998],
+["破壊魔定光","はかいまさだみつ","けんか好きの高校生が、壊したものの責任を取ることになった。","空から現れた追跡者を敵だと勘違いし、本来の仕事をできなくしてしまう。","逃亡中の宇宙の犯罪者を回収するため、壊れたロボットの残った部分を装着する。","地球に降り注ぐ大量の流刑体。少年はヘルメットのような相棒をかぶって立ち向かう。","椿定光は自分が壊した随行体の頭部をポンコツと呼び、流刑体の回収を手伝う。","U",2001],
+["魔法少女猫たると","まじかるにゃんにゃんたると まほうしょうじょねこたると","新しい町に越してきた主人公が、自分の出生に夢を膨らませる。","大好きなご主人と暮らし、近所の仲間から伝説のお姫様の話を聞く。","人には普通の猫に見えても、仲間同士では少女のように話したり遊んだりする。","魔法が少し使える子猫は、自分こそ異世界から来た行方不明の姫猫ではと考える。","最中庵の飼い猫たるとが、ちとせやシャルロッテたちとキンカの姫猫伝説を巡る冒険に出る。","U",2001],
+["天上天下","てんじょうてんげ てんじょうてんか","最強を自負する二人が、新しい学校で圧倒的な実力差を思い知る。","入学早々に学校を制圧する計画が、小さな女の子に阻まれた。","武道の強豪が集まる学園で、けんか自慢の新入生たちが弱小に見える部に入る。","少女と成人女性の姿を使い分ける部長のもと、柔剣部の面々が学園を仕切る執行部と衝突する。","統道学園に乗り込んだ凪宗一郎とボブ牧原が、棗真夜や亜夜に出会い、武術の世界へ踏み込む。","U",2004],
+["NEEDLESS","にーどれす ニードレス","追われる少年を救ったのは、聖職者らしからぬ大男だった。","大戦の爪痕が残る隔離地域で、巨大企業に抵抗する人々が特殊能力を使って戦う。","爆発や速度など、一人ひとりに異なる力が与えられた世界で、神父は敵の技を覚えられる。","ブラックスポットの教会を拠点に、能力の断片を持つ者たちが巨大企業シメオンに対抗する。","クルス・シルトは神父アダム・ブレイドやイヴと出会い、アダム・アークライトの軍勢に挑む。","U",2009],
+["ぎんぎつね","ぎんぎつね 銀狐","家の仕事を手伝う少女には、ほかの人には見えない相談相手がいる。","母を亡くした後に出会ったその相手は、昔からこの土地を守っているらしい。","神社の跡取り娘が、口は悪いが人情に厚い神様の使いと町の悩みを解決する。","稲荷神社に暮らす女子高生だけが、大きな銀色の狐の姿をした神使と会話できる。","冴木まことは神使の銀太郎とけんかしながらも協力し、神社を訪れる人たちの思いに寄り添う。","U",2013],
+["ノー・ガンズ・ライフ","のーがんずらいふ nogunslife","戦争の名残を抱えた男の事務所に、少年を守ってくれという依頼が来る。","身体を機械で補う技術が普及した街で、改造された人々のもめ事を処理する男。","自分の過去を忘れた元兵士と、ほかの人の体を遠隔操作できる少年が大企業に追われる。","主人公の頭は巨大なリボルバー。自分では頭の後ろにある引き金を引けない。","拡張者の乾十三は荒吐鉄朗を保護し、整備師メアリーとベリューレン社を巡る事件に挑む。","U",2019],
+["もののがたり","もののがたり 物物語","家族を奪った相手と同じ存在を、家族として愛する人がいた。","憎しみに任せて戦う青年が、祖父の命令で京都の不思議な家に居候する。","かたや古い道具に宿る魂を送り還す一族。かたやそうした存在に育てられた女子大生。","付喪神にきょうだいを殺された青年が、婚礼道具に宿った六人の付喪神と暮らし始める。","岐兵馬は長月ぼたんと婚礼調度の付喪神たちに出会い、すべてを敵とみなしていた考えを変えていく。","U",2023],
+["花は咲く、修羅の如く","はなはさくしゅらのごとく 花修羅","島でひそかに磨いた才能を、進学先の先輩が見つけた。","小さな島の子どもたちを物語に引き込む少女には、帰りの船の都合で部活を諦める事情があった。","声だけで聞き手に情景を思い浮かばせる力を見抜いた部長が、少女を高校の放送部へ誘う。","朗読とアナウンス。部員たちは作品の読み方や声の使い方を研究し、放送コンテストに挑む。","十鳴島の春山花奈が薄頼瑞希に誘われ、すももが丘高校放送部で憧れの朗読に打ち込む。","U",2025],
+["岩元先輩ノ推薦","いわもとせんぱいのすいせん 岩元先輩の推薦","学生服の少年が、奇妙な噂のある土地を一つずつ訪れる。","少年の旅の目的は、人と違う性質のために孤立している子を探すことだ。","時代は1910年代。黒い雪が降る村など、各地の怪事件の背景に特殊な能力が隠れている。","陸軍が超常現象を研究するために設けた学校へ、異能の持ち主たちを推薦する。","陸軍栖鳳中学の岩元胡堂が、軍の命令で異能者を探し歩き、それぞれの苦しみに向き合う。","U",2026]];
+const media={"W": "週刊少年ジャンプ", "P": "少年ジャンプ＋", "S": "月刊少年ジャンプ・SQ.系", "Y": "ヤングジャンプ系", "U": "ウルトラジャンプ系"};
+const $=id=>document.getElementById(id), show=(id,on)=>$(id).hidden=!on, put=(id,txt)=>$(id).textContent=txt;
+const key=s=>s.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[^\p{L}\p{N}ー]/gu,'');
+const coins=p=>p>0?'+'+p:p<0?'−1':'0';
+let pool,deck=[],log=[],points=0,step,phase='home',deadline,ticker,selection,matches=[],active=-1,records={};
+const groups=['W','P','S','Y','U'], eras=['90','00','10','20'], modes=groups.concat(eras).map(c=>'f'+c);
+let saved=[];
+function recordKey(){return 'jump.quiz.1.'+modes.map(id=>Number($(id).checked)).join('')}
+function best(){
+ const k=recordKey();try{const value=localStorage.getItem(k);if(value!==null)records[k]=Number(value)}catch{}
+ put('record','最高記録　'+(records[k]??'―')+' / 50 点')
+}
+function filtered(){return bank.filter(a=>$('f'+a[7]).checked&&$('f'+String(a[8]).slice(-2,-1)+'0').checked).sort((a,b)=>a[1].localeCompare(b[1],'ja'))}
+function preview(){
+ const rows=filtered();
+ put('scope','出題対象　'+rows.length+'作品');
+ show('invalid',rows.length<10);$('apply').disabled=rows.length<10;
+ $('titles').innerHTML=rows.map(a=>'<div>'+a[0]+'<small>'+media[a[7]]+'</small></div>').join('');
+ return rows
+}
+function catalog(){
+ const rows=preview();if(rows.length<10)return;
+ pool=rows;saved=modes.map(id=>$(id).checked);
+ put('count',pool.length+'作品');best()
+}
+function restore(){modes.forEach((id,i)=>$(id).checked=saved[i]);preview()}
+modes.forEach(id=>$(id).onchange=preview);
+$('weekly').onclick=()=>{groups.forEach(c=>$('f'+c).checked=c==='W');preview()};
+$('reset').onclick=()=>{modes.forEach(id=>$(id).checked=true);preview()};
+$('apply').onclick=()=>{catalog();$('dialog').close()};
+$('dialog').onclose=()=>{if(!$('catalog').hidden)restore()};
+function modal(title,id){
+ put('dialogTitle',title);for(const panel of ['guide','catalog','confirm'])show(panel,panel===id);
+ $('dialog').showModal();$('dialog').scrollTop=0;
+}
+$('books').onclick=()=>modal('出題範囲','catalog');
+$('rules').onclick=()=>modal('遊び方','guide');
+$('close').onclick=$('resume').onclick=()=>$('dialog').close();
+$('leave').onclick=()=>phase==="playing"?modal('ゲームを終了しますか？','confirm'):home();
+$('stop').onclick=home;
+function displayGame(inside){
+ show('home',!inside);show('game',inside);show('menu',!inside);show('leave',inside);scrollTo(0,0)
+}
+function home(){clearInterval(ticker);phase='home';$('dialog').close();displayGame(false);best()}
+function start(){
+ if(!pool||pool.length<10||phase==="playing")return;
+ deck=pool.slice();
+ for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ deck.length=10;log=[];points=0;displayGame(true);show('play',true);show('results',false);next();
+}
+$('start').onclick=$('again').onclick=start;
+function statusBar(){
+ put('total',points+' 点');$('track').innerHTML=deck.map((_,i)=>'<i class="'+(i<log.length?(log[i].p>0?'ok':'miss'):i===log.length?'now':'')+'"></i>').join('');
+}
+function steps(n){return Array.from({length:5},(_,i)=>'<div class="step '+(i===n?'live':i<n?'used':'')+'"><b>#'+(i+1)+'</b>'+(5-i)+'点</div>').join('')}
+$('example').innerHTML=steps(0);
+function review(a,n,max=5){return '<div class="review">'+a.slice(2,2+max).map((s,i)=>'<b>#'+(i+1)+'</b><span'+(i===n?' class="seen"':'')+'>'+s+'</span>').join('')+'</div>'}
+function hint(){
+ const item=deck[log.length];
+ $('steps').innerHTML=steps(step);
+ put('stage','ヒント #'+(step+1)+'　正解で '+(5-step)+' 点');
+ put('clue',item[step+2]);put('skip',step<4?'次のヒント':'パスする（0点）');
+ $('past').disabled=step===0;put('past',step===0?'誤答は −1 点':'前のヒントを見る');
+ $('history').innerHTML=review(item,-1,step);show('history',false);
+}
+$('past').onclick=()=>{const on=$('history').hidden;show('history',on);put('past',on?'前のヒントを閉じる':'前のヒントを見る')};
+function tick(){
+ if(phase!=='playing')return;
+ const now=Date.now();
+ while(now>=deadline){
+  if(step===4){finish(null,'時間切れ');return}
+  step++;deadline+=30000;hint();
+ }
+ const ms=deadline-now;
+ put('secs',Math.ceil(ms/1000));$('fill').style.transform='scaleX('+(ms/30000)+')';
+ $('timing').classList.toggle('urgent',ms<=5000)
+}
+document.addEventListener('visibilitychange',tick);
+$('skip').onclick=e=>{
+ const prev=step;tick();if(phase!=='playing'||prev!==step||e.detail>1&&step===4)return;
+ if(step===4){finish(null,'パス');return}
+ step++;deadline=Date.now()+30000;hint();tick()
+};
+function next(){
+ clearInterval(ticker);phase='playing';step=0;put('qn',String(log.length+1).padStart(2,'0'));statusBar();
+ show('question',true);show('feedback',false);$('feedback').replaceChildren();
+ $('query').value='';search();hint();deadline=Date.now()+30000;tick();ticker=setInterval(tick,80);
+ scrollTo(0,0);
+}
+const input=$('query');
+function collapse(){
+ show('options',false);input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1
+}
+function choose(i){
+ tick();if(phase!=='playing'||!matches[i])return;
+ selection=matches[i];input.value=selection[0];collapse();$('submit').disabled=false;
+ put('note','選択中　'+selection[0]);input.blur();$('submit').focus({preventScroll:true})
+}
+function options(){
+ active=-1;input.removeAttribute('aria-activedescendant');show('options',true);input.setAttribute('aria-expanded','true');
+ $('options').replaceChildren(...matches.map((a,i)=>{
+ const b=document.createElement('button');b.type='button';b.className='option';b.id='opt'+i;b.setAttribute('role','option');b.setAttribute('aria-selected','false');b.tabIndex=-1;b.textContent=a[0];b.onclick=()=>choose(i);return b}));
+ $('options').scrollTop=0;
+}
+function search(){
+ selection=null;$('submit').disabled=true;collapse();
+ const term=key(input.value),raw=input.value.trim().normalize('NFKC').toLowerCase();
+ matches=raw?pool.filter(a=>a[0].normalize('NFKC').toLowerCase().includes(raw)||(term&&[a[0],...a[1].split(' ')].some(t=>key(t).includes(term)))):[];
+ if(matches.length)options();
+ put('note',!raw?'読みや略称でも検索できます。回答は1回だけです。':matches.length?'候補から作品を選んでください。':'一致する作品がありません。別の言葉で試してみてください。')
+}
+input.oninput=search;
+input.oncompositionend=search;
+input.onfocus=()=>{if(selection){input.select()}else if(matches.length)options()};
+input.onkeydown=e=>{
+ if(e.isComposing||e.keyCode===229)return;
+ if(e.key==='Escape'){if(!$('options').hidden){e.preventDefault();collapse()}return}
+ if(e.key==='Enter'){e.preventDefault();if(!$('options').hidden&&matches.length)choose(Math.max(0,active));return}
+ if(!['ArrowDown','ArrowUp'].includes(e.key)||!matches.length)return;
+ e.preventDefault();if($('options').hidden)options();
+ active=active<0?(e.key==='ArrowDown'?0:matches.length-1):(active+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;
+ Array.from($('options').children).forEach((b,i)=>{b.classList.toggle('hi',active===i);b.setAttribute('aria-selected',String(active===i))});
+ input.setAttribute('aria-activedescendant','opt'+active);$('opt'+active).scrollIntoView({block:'nearest'})
+};
+$('form').onsubmit=e=>{
+ e.preventDefault();tick();
+ if(phase==='playing'&&selection&&selection[0]===input.value)finish(selection,'')
+};
+function verdict(r){
+ return '<div class="center"><div class="result '+(r.p>0?'good':'bad')+'">'+r.label+'　'+coins(r.p)+' 点</div><div class="muted">ヒント #'+(r.n+1)+'　'+(r.answer?'あなたの回答　'+r.answer[0]:'未回答')+'</div><div class="answer">正解は<h3>'+r.item[0]+'</h3><small>'+media[r.item[7]]+'</small></div></div>'
+}
+function finish(answer,reason){
+ if(phase!=='playing')return;
+ phase='checked';clearInterval(ticker);$('dialog').close();$('submit').disabled=true;input.blur();collapse();
+ const item=deck[log.length],p=answer===null?0:answer===item?5-step:-1;
+ const r={item,answer,p,n:step,label:reason||(p>0?'正解！':'不正解')};
+ log.push(r);points+=p;statusBar();show('question',false);scrollTo(0,0);
+ if(log.length===10){results(r);return}
+ show('feedback',true);
+ $('feedback').innerHTML=verdict(r)+'<p>'+item[6]+'</p><details><summary>5つのヒントを振り返る</summary>'+review(item,step)+'</details><button class="action full" id="next" disabled>次の問題へ</button>';
+ const btn=$('next');btn.onclick=()=>{if(phase==='checked'&&log[log.length-1]===r)next()};
+ setTimeout(()=>{btn.disabled=false},350)
+}
+function results(r){
+ phase='results';show('play',false);show('results',true);
+ const k=recordKey();best();if(records[k]===undefined||points>records[k]){records[k]=points;try{localStorage.setItem(k,String(points))}catch{}}
+ $('score').innerHTML=points+' <small>/ 50 点</small>';
+ put('stats','正解 '+log.filter(r=>r.p>0).length+'問　誤答 '+log.filter(r=>r.p<0).length+'問　未回答 '+log.filter(r=>!r.answer).length+'問');
+ $('last').innerHTML='<details open><summary>第10問の答え合わせ</summary>'+verdict(r)+'</details>';
+ $('log').innerHTML=log.map((r,i)=>'<details><summary><small>Q'+(i+1)+'</small><span>'+r.item[0]+'</span><b class="'+(r.p>0?'good':'bad')+'">'+coins(r.p)+' 点</b></summary><p>'+r.label+'　#'+(r.n+1)+'　回答　'+(r.answer?r.answer[0]:'なし')+'</p>'+review(r.item,r.n)+'</details>').join('');
+ $('again').disabled=true;setTimeout(()=>{$('again').disabled=false},400)
+}
+catalog();
+</script></body></html>
